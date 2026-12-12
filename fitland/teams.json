@@ -1,0 +1,35 @@
+{
+  "teams": [
+    {
+      "name": "Rudolph",
+      "color": "#e74353",
+      "players": [
+        "A. Balčuna",
+        "E. Belozuba",
+        "K. Zacepina",
+        "R. Moris",
+        "V. Simane"
+      ]
+    },
+    {
+      "name": "Dasher",
+      "color": "#e9b64d",
+      "players": [
+        "A. Januševskis",
+        "E. Masalska",
+        "L. Heins",
+        "R. Rikmanis"
+      ]
+    },
+    {
+      "name": "Comet",
+      "color": "#408ee0",
+      "players": [
+        "D. Borisovs",
+        "E. Šveida",
+        "L. Vaivads",
+        "R. Zimelis"
+      ]
+    }
+  ]
+}

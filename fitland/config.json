@@ -1,0 +1,18 @@
+{
+  "tournamentId": 76938,
+  "date": "2026-12-13",
+  "apiBaseUrl": "https://live.rankedin.com/api/v1",
+  "courts": {
+    "1": 202371,
+    "2": 202372
+  },
+  "bestOf": 5,
+  "bestOfByClass": {
+    "W1": 5,
+    "M3": 3
+  },
+  "santaPoint": false,
+  "refreshSeconds": 5,
+  "snow": true,
+  "ads": []
+}
