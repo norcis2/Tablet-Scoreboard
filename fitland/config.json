@@ -14,5 +14,6 @@
   "santaPoint": false,
   "refreshSeconds": 5,
   "snow": true,
-  "organizers": []
+  "organizers": [],
+  "raceTargetPoints": 700
 }

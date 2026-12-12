@@ -1,40 +1,34 @@
 {
   "teams": [
     {
-      "name": "Rudolph",
+      "name": "Rūdolfs",
       "color": "#e74353",
       "players": [
         "A. Balčuna",
-       "E. Šveida",
+        "E. Belozuba",
         "K. Zacepina",
         "R. Moris",
-        "A. Januševskis",
-        "leva Smite"
+        "V. Simane"
       ]
     },
     {
-      "name": "Dasher",
+      "name": "Steidzīgais",
       "color": "#e9b64d",
       "players": [
-        "V. Simane",
+        "A. Januševskis",
         "E. Masalska",
         "L. Heins",
-        "R. Rikmanis",
-       "A. Bartkēviča",
-        "L. Ekša"
-   ]
+        "R. Rikmanis"
+      ]
     },
     {
-      "name": "Comet",
+      "name": "Komēta",
       "color": "#408ee0",
       "players": [
         "D. Borisovs",
-         "E. Belozuba",
+        "E. Šveida",
         "L. Vaivads",
-        "R. Zimelis",
-        "L. Lasenberga",
-        "S. Auguste-Šole",
-        "O. Aizkalna"
+        "R. Zimelis"
       ]
     }
   ]

@@ -248,4 +248,4 @@ body.court-tablet{height:100dvh;overflow:hidden} .court-tablet main{height:100dv
 .court-tablet .player{flex:1 1 0;min-height:0}
 .court-tablet .brand-header{display:flex;align-items:center;min-width:0;gap:8px}
 .court-tablet .organizers:empty{display:none}
-.court-tablet.winner-mode .winner-card,.court-tablet.winner-mode .winner-name,.court-tablet.winner-mode #mode{font-family:'Baloo 2','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:800}
+.court-tablet.winner-mode .winner-card,.court-tablet.winner-mode .winner-name,.court-tablet.winner-mode #mode{font-family:'Nunito','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:800}

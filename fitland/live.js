@@ -1,7 +1,7 @@
 // Shared scoring ledger; each game is replaced, never incremented twice.
 const KEY='fitland-76938-2026-12-13-v010';
 function shortName(p){p=person(p);if(p?.firstName&&p?.lastName)return p.firstName[0]+'. '+p.lastName;return pname(p)}
-function freeze(old,a,b){if(old?.manual||old?.locked)return old; if(a<11&&b<11)return {a,b};if(a===11&&b<11||b===11&&a<11)return {a,b,locked:true};if(a>11&&b<11||b>11&&a<11)return {a:Math.min(a,11),b:Math.min(b,11),locked:true,review:true};return {a:Math.min(a,11),b:Math.min(b,11),locked:true,review:true}}
+function freeze(old,a,b){if(old?.manual||old?.locked)return old; if(a<11&&b<11)return {a,b};if(a===11&&b<11||b===11&&a<11)return {a,b,locked:true};if(a>11&&b<11||b>11&&a<11)return {a:Math.min(a,11),b:Math.min(b,11),locked:true};return {a:Math.min(a,11),b:Math.min(b,11),locked:true,review:true}}
 function ingest(db,m,final,schedule){if(!m)return;const base=m.base||m,id=String(base.matchId??m.matchId),slot=schedule.find(r=>[r.TournamentMatchId,r.ChallengeId].map(String).includes(id));if(!slot)return;const key=String(slot.TournamentMatchId),s=m.state?.score||m.score||{},a=shortName(base.firstParticipant),b=shortName(base.secondParticipant);if(!a||!b)return;const rec=db[key]||{a,b,games:{}};if(norm(rec.a)!==norm(a)||norm(rec.b)!==norm(b)){rec.review=true;return}for(const [i,g] of (s.detailedResult||[]).entries()){const x=g.firstParticipantScore,y=g.secondParticipantScore;if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0)rec.games[i]=freeze(rec.games[i],x,y)}rec.complete=!!(rec.complete||final);db[key]=rec}
 function readLedger(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
 function saveLedger(db){localStorage.setItem(KEY,JSON.stringify(db))}
