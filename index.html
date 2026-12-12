@@ -35,11 +35,217 @@ main:has(.sponsor-section:not([hidden])) .player{min-height:0}
 @media(max-width:850px){.organizer-logo{height:42px;max-width:65px}.sponsor-section{height:clamp(45px,11dvh,80px)}.brand-header{gap:8px}#tournament{font-size:clamp(16px,2.7vw,25px)}#court{font-size:clamp(12px,1.8vw,18px)}main:has(.sponsor-section:not([hidden])) .player{min-height:0}}
 @media(max-height:650px){main{padding:8px 14px;gap:5px}header{min-height:35px}.organizer-logo{height:32px}.flag-above{height:20px;margin-bottom:1px}.flag-icon{width:28px;height:18px}.identity{padding:6px 12px}.name{font-size:clamp(17px,3vw,38px)}.point-block{font-size:clamp(42px,8vw,105px)}.game-label{margin-bottom:3px}.game-number{font-size:clamp(16px,2.5vw,35px)}.won-number{font-size:clamp(35px,6vw,80px)}.sponsor-section{height:clamp(45px,12dvh,80px)}footer{font-size:11px}}
 @media(orientation:portrait){main{gap:8px}.player{grid-template-columns:minmax(0,39%) minmax(60px,19%) minmax(0,31%) minmax(40px,11%)}.name{font-size:clamp(16px,3.7vw,35px)}.point-block{font-size:clamp(42px,9vw,110px)}.game-label{font-size:clamp(8px,1.6vw,15px)}.game-number{font-size:clamp(14px,2.6vw,30px)}.won-number{font-size:clamp(32px,7vw,80px)}}
+
+/* Tablet readability test: larger names and scores, all existing elements retained. */
+@media (orientation:landscape) and (min-width:700px){
+ .player{grid-template-columns:minmax(0,43%) minmax(88px,16%) minmax(0,32%) minmax(66px,9%)}
+ .identity{padding:clamp(6px,1.1vw,18px)}
+ .name{font-size:clamp(32px,4.8vw,82px);line-height:1.02;overflow-wrap:anywhere}
+ .point-block{font-size:clamp(84px,13vw,215px)}
+ .game-label{font-size:clamp(12px,1.5vw,24px);margin-bottom:clamp(2px,.7vh,9px)}
+ .game-number{font-size:clamp(25px,3.9vw,66px)}
+ .won-label{font-size:clamp(12px,1.4vw,22px)}
+ .won-number{font-size:clamp(65px,9.5vw,160px)}
+ .games-grid{padding:4px 2px}
+ .game-number.won{padding:2px}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:650px){
+ .name{font-size:clamp(30px,4.1vw,60px)}
+ .point-block{font-size:clamp(78px,11vw,145px)}
+ .game-number{font-size:clamp(23px,3.3vw,45px)}
+ .won-number{font-size:clamp(58px,8vw,110px)}
+}
+
+/* XL TABLET DISPLAY: prioritise names, current points, then games won and game history. */
+main{padding:clamp(3px,.45vw,9px);gap:clamp(3px,.6vh,8px)}
+header{min-height:clamp(34px,5.5vh,65px);gap:5px}
+.brand-header{gap:6px}#tournament{font-size:clamp(18px,2.15vw,32px)}#court{font-size:clamp(15px,1.7vw,25px)}
+.organizer-logo{height:clamp(30px,5.3vh,60px)}
+.rule{height:2px;flex-shrink:0}
+.content{gap:clamp(3px,.65vh,8px)}
+.player{grid-template-columns:minmax(0,47%) minmax(0,18%) minmax(0,26%) minmax(0,9%);border-radius:8px;border-left-width:clamp(5px,.6vw,10px)}
+.identity{padding:3px clamp(4px,.65vw,12px)}
+.flag-above{height:clamp(22px,3.6vh,34px);margin-bottom:2px;gap:4px;flex-shrink:0}
+.flag-icon{width:clamp(31px,3.3vw,44px);height:clamp(21px,2.2vw,29px)}
+.name{font-size:clamp(36px,5.4vw,105px);line-height:.99;letter-spacing:-.035em;overflow-wrap:normal;word-break:normal;hyphens:none}
+.point-block{font-size:clamp(74px,11.8vw,210px);line-height:.95;min-width:0;overflow:hidden}
+.games-grid{padding:2px 1px;gap:0}
+.game-cell{padding:0 1px}
+.game-label{font-size:clamp(10px,1.08vw,18px);margin-bottom:clamp(2px,.4vh,6px)}
+.game-number{font-size:clamp(22px,2.85vw,51px);line-height:1.05}
+.game-number.won{padding:2px 1px;border-radius:4px}
+.won-label{font-size:clamp(10px,1.05vw,18px)}
+.won-number{font-size:clamp(57px,7.8vw,135px);line-height:1}
+.sponsor-section{height:clamp(55px,15dvh,170px)}
+.sponsor-display{gap:5px}.sponsor-tile{padding:3px;border-radius:6px}
+footer{padding:0 2px;font-size:clamp(10px,.9vw,14px);margin-top:0}
+@media(max-width:850px){
+ .player{grid-template-columns:minmax(0,45%) minmax(0,19%) minmax(0,27%) minmax(0,9%)}
+ .identity{padding:2px 5px}.name{font-size:clamp(31px,5.1vw,70px)}
+ .point-block{font-size:clamp(66px,11vw,150px)}
+ .game-label{font-size:clamp(9px,1.1vw,15px);margin-bottom:2px}
+ .game-number{font-size:clamp(18px,2.8vw,37px)}
+ .won-label{font-size:clamp(9px,1vw,15px)}.won-number{font-size:clamp(48px,7.5vw,100px)}
+ .sponsor-section{height:clamp(48px,14dvh,125px)}
+}
+@media(max-height:650px){
+ main{padding:3px 6px;gap:3px}header{min-height:28px}
+ .organizer-logo{height:clamp(24px,5vh,38px)}
+ .flag-above{height:21px;margin-bottom:1px}.flag-icon{width:29px;height:19px}
+ .identity{padding:2px 6px}.name{font-size:clamp(30px,5vw,78px)}
+ .point-block{font-size:clamp(64px,10.8vw,150px)}
+ .game-label{font-size:clamp(9px,1vw,14px);margin-bottom:1px}
+ .game-number{font-size:clamp(18px,2.65vw,40px)}
+ .won-number{font-size:clamp(45px,7.2vw,105px)}
+ .sponsor-section{height:clamp(44px,14dvh,100px)}
+}
+@media(orientation:portrait){
+ .player{grid-template-columns:minmax(0,43%) minmax(0,21%) minmax(0,27%) minmax(0,9%)}
+ .name{font-size:clamp(28px,4.9vw,68px)}
+ .point-block{font-size:clamp(54px,10vw,135px)}
+ .game-number{font-size:clamp(16px,2.5vw,35px)}
+ .won-number{font-size:clamp(38px,7vw,95px)}
+}
+
+/* XXL: two-line player names, larger live points, retain flags and all columns. */
+.name{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:clamp(42px,6.9vw,125px);line-height:.96;letter-spacing:-.04em;min-width:0;width:100%}
+.name-line{display:block;white-space:nowrap;max-width:none;font-size:inherit}
+.name-line.family{font-weight:900}
+.serve{position:absolute;right:2px;bottom:2px;font-size:22px;margin:0}
+.identity{position:relative}
+.point-block{font-size:clamp(100px,15vw,270px);letter-spacing:-.065em}
+@media(max-width:850px){.name{font-size:clamp(37px,6.3vw,95px)}.point-block{font-size:clamp(84px,14vw,220px)}}
+@media(max-height:650px){.name{font-size:clamp(35px,6.2vw,95px)}.point-block{font-size:clamp(82px,14vw,220px)}}
+@media(orientation:portrait){.name{font-size:clamp(32px,5.7vw,85px)}.point-block{font-size:clamp(70px,13vw,180px)}}
+
+/* XXXL: no flag, maximize two-line name and live points. */
+main{padding:2px 4px;gap:2px}
+.content{gap:3px}
+.player{grid-template-columns:minmax(0,48%) minmax(0,24%) minmax(0,21%) minmax(0,7%);border-left-width:5px}
+.identity{padding:0 3px;justify-content:center}
+.name{font-size:clamp(55px,10vw,220px);line-height:.92;letter-spacing:-.055em}
+.name-line{line-height:.94}
+.point-block{font-size:clamp(140px,23vw,410px);letter-spacing:-.07em}
+.games-grid{padding:0}
+.game-cell{padding:0}
+.game-label{margin-bottom:1px;font-size:clamp(9px,.9vw,15px)}
+.game-number{font-size:clamp(22px,2.6vw,52px)}
+.won-number{font-size:clamp(55px,7.7vw,150px)}
+.won-label{font-size:clamp(9px,.9vw,15px)}
+.sponsor-section{height:clamp(50px,14dvh,155px)}
+@media(max-width:850px){.player{grid-template-columns:minmax(0,46%) minmax(0,25%) minmax(0,22%) minmax(0,7%)}.name{font-size:clamp(45px,9vw,155px)}.point-block{font-size:clamp(120px,21vw,300px)}}
+@media(max-height:650px){.identity{padding:0 3px}.name{font-size:clamp(48px,9vw,170px)}.point-block{font-size:clamp(110px,21vw,320px)}}
+@media(orientation:portrait){.player{grid-template-columns:minmax(0,44%) minmax(0,27%) minmax(0,22%) minmax(0,7%)}.name{font-size:clamp(42px,8vw,145px)}.point-block{font-size:clamp(90px,20vw,270px)}}
+
+/* Tablet landscape 1280 x 640 CSS viewport — optimized for visibility. */
+@media (min-width:1100px) and (max-width:1450px) and (min-height:560px) and (max-height:730px) and (orientation:landscape){
+  main{padding:3px 5px;gap:3px}
+  header{min-height:42px;height:42px;flex-shrink:0;gap:8px}
+  #tournament{font-size:clamp(20px,2.3vw,30px);line-height:1.02}
+  #court{font-size:20px}
+  .organizer-logo{height:37px;max-width:82px}
+  .rule{height:2px;flex-shrink:0}
+  .content{gap:4px;min-height:0;justify-content:stretch}
+  .player{grid-template-columns:minmax(0,44%) minmax(0,26%) minmax(0,23%) minmax(0,7%);border-left-width:5px;border-radius:9px}
+  .identity{padding:0 5px}
+  .name{font-size:110px;line-height:.89;letter-spacing:-.06em}
+  .name-line{line-height:.92}
+  .point-block{font-size:240px;letter-spacing:-.07em}
+  .games-grid{padding:0 2px}
+  .game-label{font-size:11px;margin-bottom:3px}
+  .game-number{font-size:40px}
+  .won-label{font-size:11px}
+  .won-number{font-size:100px;line-height:1}
+  .sponsor-section{height:91px;flex-shrink:0}
+  .sponsor-display{gap:5px}
+  .sponsor-tile{padding:3px;border-radius:7px}
+  footer{height:15px;min-height:15px;font-size:11px;flex-shrink:0}
+}
+
+/* Inverse ONLY the player identity column; all scoring and sponsor panels unchanged. */
+.player .identity{background:#101010;color:#ffffff}
+.player .identity .name,.player .identity .name-line{color:#ffffff}
+.player .identity .serve{color:#ff4569}
+
+/* VISUAL DESIGN 2026-11: navy canvas, rounded independent panels, inverse names.
+   Original Rankedin data logic, sponsor rotation and fit-to-space script remain intact. */
+:root{background:#061b30}
+html,body{background:#061b30}
+main{background:linear-gradient(120deg,#06192d,#09233c 60%,#06192d);padding:5px 7px;gap:5px}
+header{color:#fff}
+.rule{background:linear-gradient(to right,#e4003d 36%,#b5c7d9 36%);height:2px}
+.content{gap:7px}
+.player{background:transparent;border:0!important;border-radius:0;overflow:visible;gap:4px;grid-template-columns:minmax(0,44%) minmax(0,18%) minmax(0,29%) minmax(0,9%)}
+.player .identity,.player .point-block,.player .games-grid,.player .won-games{
+ border:1px solid #c4d0de;border-radius:13px;min-width:0;overflow:hidden;
+}
+.player .identity{background:#101010;color:#fff;padding:3px 12px}
+.player .name,.player .name-line{color:#fff;font-weight:900;text-transform:uppercase}
+.player .point-block{background:#f7f9fc;color:#080b12;font-weight:900;letter-spacing:-.055em}
+.player.serving .point-block{background:#d80038;color:#fff;border-color:#f3a1b4}
+.player .games-grid{background:#f7f9fc;color:#0a101a;padding:0 2px}
+.player .game-cell{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.player .game-label{color:#17243b}
+.player .game-number{color:#090d13}
+.player .game-number.won{background:transparent;padding:0}
+.player .won-games{background:#f7f9fc;color:#090d13}
+.player .won-label{color:#293a54}
+.player .won-number{color:#070a10}
+.sponsor-tile{border-radius:12px}
+footer{color:#d5e0ed}
+@media (min-width:1100px) and (max-width:1450px) and (min-height:560px) and (max-height:730px) and (orientation:landscape){
+ main{padding:5px 7px;gap:5px}
+ header{height:50px;min-height:50px}
+ .content{gap:7px}
+ .player{grid-template-columns:minmax(0,44%) minmax(0,18%) minmax(0,29%) minmax(0,9%)}
+ .identity{padding:2px 10px}
+ .name{font-size:105px}
+ .point-block{font-size:220px}
+ .games-grid{padding:0 2px}
+ .game-label{font-size:16px;margin-bottom:5px}
+ .game-number{font-size:44px}
+ .won-number{font-size:95px}
+ .sponsor-section{height:87px}
+ footer{height:15px;min-height:15px}
+}
+@media(max-width:1099px){
+ .player{gap:3px}
+ .player .identity,.player .point-block,.player .games-grid,.player .won-games{border-radius:8px}
+}
+
+/* One large sponsor banner at a time; cross-fade without simultaneous logos. */
+.sponsor-section{overflow:hidden}
+.sponsor-display{position:relative;display:block;height:100%;width:100%;overflow:hidden;
+ background:#f5f7fa;border-radius:12px;isolation:isolate}
+.sponsor-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ padding:3px 10px;opacity:0;transition:opacity var(--fade-duration,1200ms) ease-in-out;
+ background:#f5f7fa;color:#10233e;font-size:clamp(20px,3vw,44px);font-weight:800;text-align:center}
+.sponsor-slide.is-visible{opacity:1}
+.sponsor-slide img{width:100%;height:100%;object-fit:contain;display:block}
+@media(prefers-reduced-motion:reduce){.sponsor-slide{transition-duration:0ms}}
+
+/* FIX: keep extreme letters safely inside the rounded identity panel. */
+.player .identity{padding-left:12px!important;padding-right:17px!important}
+.player .name{max-width:100%;min-width:0}
+.player .name-line{max-width:none!important;width:max-content;white-space:nowrap}
+
+/* Serving player: bright green instead of red. */
+.player.serving .point-block{background:#39f15d!important;color:#06180a!important;border-color:#86ff9a!important}
+/* Readable serving indicator on black name panel. */
+.player .serve{color:#39f15d!important}
+
+/* Empty-court ads: retain the tournament header and use a dedicated image set. */
+.rule{background:#aebdd1!important}
+main.idle-ad #mode,main.idle-ad #sub,main.idle-ad #content,main.idle-ad footer{display:none!important}
+main.idle-ad .sponsor-section{display:block!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;width:100%;margin:0!important}
+main.idle-ad .sponsor-display{height:100%;width:100%;border-radius:15px;background:#f5f7fa}
+main.idle-ad .sponsor-slide{padding:10px 14px;font-size:clamp(40px,7vw,100px)}
+main.idle-ad .sponsor-slide img{object-fit:contain;width:100%;height:100%}
 </style></head><body><main><header><div class="brand-header"><div id="organizers" class="organizers"></div><span id="tournament">SQUASH TOURNAMENT</span></div><span id="court">COURT 1</span></header><div class="rule"></div><div id="mode" class="mode"></div><div id="sub" class="sub"></div><section id="content" class="content"><div class="message">Connecting…</div></section><section id="sponsor-section" class="sponsor-section" hidden><div id="sponsor-display" class="sponsor-display"></div></section><footer>Powered by <img class="rankedin-logo" src="rankedin-logo.png" alt="Rankedin" onerror="this.style.display='none';document.getElementById('rankedin-text').style.display='inline'"><span id="rankedin-text" class="rankedin-text" style="display:none">Rankedin</span></footer></main><div id="status" class="status"></div><pre id="debug" class="debug"></pre>
 <script>
 'use strict';
 const q=new URLSearchParams(location.search);
-const COURT=q.get('court')||'1',FINAL_MS=60000;
+const COURT=q.get('court')||'1',FINAL_MS=180000;
 let apiConfig={apiBaseUrl:'https://live.rankedin.com/api/v1',refreshSeconds:5,courts:{'1':192806,'2':null,'3':null,'4':null,'5':null,'6':null,'7':null}};
 let REFRESH=5000,rankedinId=null,configReady=false;
 function resolveCourt(){
@@ -70,6 +276,19 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asArray=x=>Array.isArray(x)?x:x?[x]:[];
 function name(x){return asArray(x).map(p=>typeof p==='string'?p:[p?.firstName,p?.middleName,p?.lastName].filter(Boolean).join(' ')||p?.name||p?.fullName||'').filter(Boolean).join(' / ')||'TBA'}
+function nameTwoLines(x){
+ const participants=asArray(x);
+ if(participants.length!==1)return `<span class="name-line">${esc(name(x))}</span>`;
+ const p=participants[0];
+ if(p&&typeof p==='object'&&(p.firstName||p.lastName)){
+  const given=[p.firstName,p.middleName].filter(Boolean).join(' ').trim();
+  const family=String(p.lastName||'').trim();
+  if(given&&family)return `<span class="name-line given">${esc(given)}</span><span class="name-line family">${esc(family)}</span>`;
+ }
+ const full=name(x).trim();const parts=full.split(/\s+/);
+ if(parts.length>1){const family=parts.pop();return `<span class="name-line given">${esc(parts.join(' '))}</span><span class="name-line family">${esc(family)}</span>`}
+ return `<span class="name-line">${esc(full)}</span>`;
+}
 function country(x){return String(asArray(x)[0]?.countryCode||'').toUpperCase()}
 function flag(x){
  const c=String(asArray(x)[0]?.countryCode||'').trim().toUpperCase();
@@ -111,8 +330,11 @@ function flag(x){
 // Tournament and sponsors are configured separately from the Rankedin scoring logic.
 const CONFIG_REFRESH_MS=60000;
 let tournamentConfig={tournamentName:'SQUASH TOURNAMENT',organizers:[]};
-let sponsorConfig={generalSponsor:null,partners:[],generalSeconds:10,rotationSeconds:10};
-let sponsorEpoch=Date.now(),sponsorSignature='';
+let sponsorConfig={generalSponsor:null,partners:[],generalSeconds:15,partnerSeconds:10,fadeSeconds:1.2};
+let sponsorSignature='',sponsorEntries=[],sponsorIndex=0,sponsorTimer=null,sponsorToken=0;
+let fullscreenConfig={generalSponsor:null,partners:[],generalSeconds:15,partnerSeconds:10,fadeSeconds:1.2};
+let sponsorMode='';
+let fullscreenUnavailable=false;
 const assetPath=p=>{if(typeof p!=='string'||!p.trim())return '';try{const u=new URL(p.trim(),location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
 const normalizedSponsor=x=>typeof x==='string'?{image:x,name:''}:x&&typeof x==='object'?{image:x.image||x.logo||'',name:x.name||''}:null;
 function safeImage(path,cls,alt){
@@ -128,40 +350,87 @@ function applyTournament(){
   if(img)host.appendChild(img);
  }
 }
-function sponsorTile(entry,isGeneral=false,alone=false){
- const e=normalizedSponsor(entry);if(!e)return null;
- const div=document.createElement('div');div.className='sponsor-tile'+(isGeneral?' general':'')+(alone?' general-only':'');
- const img=safeImage(e.image,'',e.name||'Sponsor');
- if(img){img.onerror=()=>{img.remove();if(e.name){div.textContent=e.name;div.classList.add('sponsor-missing')}};div.appendChild(img)}
- else if(e.name){div.textContent=e.name;div.classList.add('sponsor-missing')}
- else return null;
- return div;
+// One sponsor at a time, full width, with overlapping cross-fade layers.
+function sponsorSeconds(v,fallback=10){return Math.max(3,Math.min(120,Number(v)||fallback))*1000}
+function sponsorList(mode='strip'){
+ const cfg=mode==='fullscreen'?fullscreenConfig:sponsorConfig;
+ const general=normalizedSponsor(cfg.generalSponsor);
+ const partners=(Array.isArray(cfg.partners)?cfg.partners:[]).map(normalizedSponsor);
+ return [...(general?[{...general,isGeneral:true}]:[]),...partners.map(e=>e?{...e,isGeneral:false}:null)]
+   .filter(e=>e&&(assetPath(e.image)||e.name));
 }
-function sponsorSeconds(v){return Math.max(3,Math.min(120,Number(v)||10))*1000}
+function desiredSponsorMode(){
+ const idle=!!latest&&!latest.liveMatch&&!latest.nextMatch&&!(finalUntil>Date.now());
+ if(idle&&!fullscreenUnavailable&&sponsorList('fullscreen').some(e=>assetPath(e.image)))return 'fullscreen';
+ return 'strip';
+}
+function updateAdMode(){
+ const mode=desiredSponsorMode();
+ document.querySelector('main').classList.toggle('idle-ad',mode==='fullscreen');
+ if(mode!==sponsorMode){sponsorMode=mode;sponsorSignature='';showSponsors()}
+}
+function stopSponsorRotation(){if(sponsorTimer!==null)clearTimeout(sponsorTimer);sponsorTimer=null;sponsorToken++}
+function sponsorLayer(entry){
+ const layer=document.createElement('div');layer.className='sponsor-slide';
+ const src=assetPath(entry.image);
+ if(src){const img=document.createElement('img');img.alt=entry.name||'Sponsor';img.loading='eager';img.src=src;layer.appendChild(img)}
+ else layer.textContent=entry.name||'';
+ return layer;
+}
 function showSponsors(){
- const general=normalizedSponsor(sponsorConfig.generalSponsor);
- const partners=(Array.isArray(sponsorConfig.partners)?sponsorConfig.partners:[]).map(normalizedSponsor).filter(x=>x&&(x.image||x.name));
- const section=$('sponsor-section'),display=$('sponsor-display');
- if(!general&&!partners.length){section.hidden=true;display.replaceChildren();return}
- section.hidden=false;
- const generalMs=sponsorSeconds(sponsorConfig.generalSeconds),rotateMs=sponsorSeconds(sponsorConfig.rotationSeconds);
- const elapsed=Math.max(0,Date.now()-sponsorEpoch);
- let entries=[];
- if(general){
-  if(!partners.length){entries=[{data:general,general:true,alone:true}]}
-  else{
-   const groups=Math.ceil(partners.length/3),cycle=generalMs+groups*rotateMs,at=elapsed%cycle;
-   if(at<generalMs){entries=[{data:general,general:true,alone:true}]}
-   else{const page=Math.min(groups-1,Math.floor((at-generalMs)/rotateMs));entries=[{data:general,general:true},...partners.slice(page*3,page*3+3).map(data=>({data}))]}
-  }
- }else{
-  const groups=Math.ceil(partners.length/4),page=Math.floor(elapsed/rotateMs)%groups;
-  entries=partners.slice(page*4,page*4+4).map(data=>({data}));
- }
- const signature=JSON.stringify(entries);
+ const mode=sponsorMode||'strip',cfg=mode==='fullscreen'?fullscreenConfig:sponsorConfig;
+ const entries=sponsorList(mode),signature=mode+JSON.stringify(entries)+JSON.stringify([cfg.generalSeconds,cfg.partnerSeconds,cfg.fadeSeconds]);
  if(signature===sponsorSignature)return;
- sponsorSignature=signature;display.replaceChildren();
- for(const e of entries){const tile=sponsorTile(e.data,e.general,e.alone);if(tile)display.appendChild(tile)}
+ sponsorSignature=signature;stopSponsorRotation();sponsorEntries=entries;sponsorIndex=0;
+ const section=$('sponsor-section'),display=$('sponsor-display');
+ display.replaceChildren();
+ if(!entries.length){section.hidden=true;return}
+ section.hidden=false;
+ const fadeMs=Math.max(0,Math.min(3000,(Number(cfg.fadeSeconds) || 0)*1000));
+ const generalDuration=sponsorSeconds(cfg.generalSeconds,15);
+ const partnerDuration=sponsorSeconds(cfg.partnerSeconds??cfg.displaySeconds??cfg.rotationSeconds,10);
+ display.style.setProperty('--fade-duration',fadeMs+'ms');
+ const token=sponsorToken;
+ async function loadLayer(entry){
+  const layer=sponsorLayer(entry),img=layer.querySelector('img');
+  if(!img)return layer;
+  try{
+   if(!img.complete)await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+   if(img.naturalWidth===0)throw Error('Missing image');
+   return layer;
+  }catch{
+   if(entry.name){layer.replaceChildren();layer.textContent=entry.name;return layer}
+   return null;
+  }
+ }
+ async function advance(){
+  if(token!==sponsorToken)return;
+  let layer=null,attempts=0,selected=null;
+  while(attempts<entries.length&&!layer){
+   selected=entries[sponsorIndex%entries.length];
+   layer=await loadLayer(selected);
+   sponsorIndex=(sponsorIndex+1)%entries.length;attempts++;
+  }
+  if(token!==sponsorToken)return;
+  if(!layer){
+   if(mode==='fullscreen'){
+    fullscreenUnavailable=true;
+    updateAdMode(); // Restore COURT AVAILABLE and the ordinary sponsor strip.
+   }else section.hidden=true;
+   return;
+  }
+  section.hidden=false;
+  const old=display.querySelector('.sponsor-slide.is-visible');
+  display.appendChild(layer);
+  // Allow the initial transparent layer to paint before fading it in.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(token!==sponsorToken)return;
+   layer.classList.add('is-visible');
+   if(old){old.classList.remove('is-visible');setTimeout(()=>old.remove(),fadeMs+80)}
+  }));
+  if(entries.length>1)sponsorTimer=setTimeout(advance,Math.max(selected.isGeneral?generalDuration:partnerDuration,fadeMs+1000));
+ }
+ advance();
 }
 async function loadConfigs(){
  async function read(path){
@@ -174,44 +443,153 @@ async function loadConfigs(){
   const s=await read('sponsors.json');
   if(s&&typeof s==='object'){
    const signature=JSON.stringify(s);
-   if(signature!==JSON.stringify(sponsorConfig)){sponsorConfig=s;sponsorEpoch=Date.now();sponsorSignature=''}
+   if(signature!==JSON.stringify(sponsorConfig)){sponsorConfig=s;sponsorSignature=''}
   }
  }catch(e){if(q.get('debug')==='1')console.warn('Sponsor config',e)}
- applyTournament();showSponsors();
+ try{
+  const f=await read('fullscreen-sponsors.json');
+  if(f&&typeof f==='object'&&JSON.stringify(f)!==JSON.stringify(fullscreenConfig)){
+   fullscreenConfig=f;fullscreenUnavailable=false;sponsorSignature='';
+  }
+ }catch(e){if(q.get('debug')==='1')console.warn('Fullscreen config',e)}
+ applyTournament();updateAdMode();showSponsors();
 }
-loadConfigs();setInterval(loadConfigs,CONFIG_REFRESH_MS);setInterval(showSponsors,1000);
+loadConfigs();setInterval(loadConfigs,CONFIG_REFRESH_MS);
 
-function row(x,points,sets=[],gamesWon='–',serve=false,index=1,opponentSets=[],isNext=false){
+
+/* Match format: use explicit Rankedin metadata when available; never infer from score length. */
+function normalizedBestOf(value){
+ if(value===3||value===5)return value;
+ if(typeof value==='string'){
+  const v=value.trim().toLowerCase();
+  if(/^(3|5)$/.test(v))return Number(v);
+  const m=v.match(/best\s*(?:of|-)\s*([35])/);
+  if(m)return Number(m[1]);
+ }
+ return null;
+}
+function matchBestOf(match,details,config,params){
+ const base=match?.base||match||{},state=match?.state||{};
+ const explicit=[base.bestOf,base.bestOfGames,base.numberOfGames,base.matchFormat,base.format,base.rules?.bestOf,base.rules?.bestOfGames,base.settings?.bestOf,base.settings?.bestOfGames,state.bestOf,state.matchFormat,match?.bestOf,match?.matchFormat];
+ for(const candidate of explicit){const n=normalizedBestOf(candidate);if(n)return n}
+ // A global event-level value is only reliable when the event has a single format.
+ for(const candidate of [details?.bestOf,details?.bestOfGames,details?.matchFormat,details?.format]){const n=normalizedBestOf(candidate);if(n)return n}
+ const override=normalizedBestOf(params.get('bestof'));
+ if(override)return override;
+ const courtKey=String(params.get('court')||'1');
+ for(const candidate of [config?.bestOfByCourt?.[courtKey],config?.bestOf]){const n=normalizedBestOf(candidate);if(n)return n}
+ return 5;
+}
+
+function row(x,points,sets=[],gamesWon='–',serve=false,index=1,opponentSets=[],isNext=false,bestOf=5){
  const values=Array.isArray(sets)?sets:[];const theirs=Array.isArray(opponentSets)?opponentSets:[];
- return `<div class="player ${serve?'serving':''} ${isNext?'next':''}"><div class="identity">${flag(x)}<div class="name">${esc(name(x))}${serve?'<span class="serve">▶</span>':''}</div></div><div class="point-block">${esc(points)}</div><div class="games-grid">${Array.from({length:5},(_,i)=>{const v=values[i],o=theirs[i],won=v!=null&&o!=null&&Number(v)>Number(o)&&((Number(v)>=11&&Number(v)-Number(o)>=2)||(Number(v)>11&&Number(v)-Number(o)>=2));return `<div class="game-cell"><div class="game-label">G${i+1}</div><div class="game-number ${won?'won':''}">${esc(v??'–')}</div></div>`}).join('')}</div><div class="won-games"><div class="won-label">GAMES</div><div class="won-number">${esc(gamesWon)}</div></div></div>`;
+ return `<div class="player ${serve?'serving':''} ${isNext?'next':''}"><div class="identity"><div class="name">${nameTwoLines(x)}${serve?'<span class="serve">▶</span>':''}</div></div><div class="point-block">${esc(points)}</div><div class="games-grid" style="grid-template-columns:repeat(${bestOf},minmax(0,1fr))">${Array.from({length:bestOf},(_,i)=>{const v=values[i],o=theirs[i],won=v!=null&&o!=null&&Number(v)>Number(o)&&((Number(v)>=11&&Number(v)-Number(o)>=2)||(Number(v)>11&&Number(v)-Number(o)>=2));return `<div class="game-cell"><div class="game-label">G${i+1}</div><div class="game-number ${won?'won':''}">${esc(v??'–')}</div></div>`}).join('')}</div><div class="won-games"><div class="won-label">GAMES</div><div class="won-number">${esc(gamesWon)}</div></div></div>`;
 }
 function courtLabel(raw){const c=String(raw||'').trim();if(!c)return 'COURT';const m=c.match(/^(?:CT|COURT)\s*([0-9]+)$/i);return m?'COURT '+m[1]:(/^\d+$/.test(c)?'COURT '+c:c.toUpperCase())}
 function heading(m,s=''){$('mode').textContent=m;$('sub').textContent=s;$('court').textContent=courtLabel(latest?.details?.courtName||'CT '+COURT)+(s?'  |  '+s:'')}
 let latest=null,lastLive=null,finalId=null,finalUntil=0,lastFetch=0,loading=false;
 const key='court-final-v15-'+COURT;
 try{const v=JSON.parse(sessionStorage.getItem(key)||'null');if(v?.until>Date.now()){finalId=v.id;finalUntil=v.until}}catch{}
-function draw(d){$('court').textContent=courtLabel(d.details?.courtName||'CT '+COURT);const live=d.liveMatch,prev=d.previousMatch,next=d.nextMatch,now=Date.now();
+function draw(d){updateAdMode();$('court').textContent=courtLabel(d.details?.courtName||'CT '+COURT);const live=d.liveMatch,prev=d.previousMatch,next=d.nextMatch,now=Date.now();
  if(live){const base=live.base||live,st=live.state||live,sc=st.score||{},games=Array.isArray(sc.detailedResult)?sc.detailedResult:[],current=games.at(-1)||{};
  const first=base.firstParticipant||live.firstParticipant,second=base.secondParticipant||live.secondParticipant;
  const g1=sc.firstParticipantScore??0,g2=sc.secondParticipantScore??0;
  const serve=st.serve?.isFirstParticipantServing;
- heading('SCOREBOARD',`Game ${Math.min(5,Math.max(1,Number(sc.index||games.length-1)+1))} (Best of 5)`);
- $('content').innerHTML=row(first,current.firstParticipantScore??'–',games.map(v=>v.firstParticipantScore),g1,serve===true,1,games.map(v=>v.secondParticipantScore))+row(second,current.secondParticipantScore??'–',games.map(v=>v.secondParticipantScore),g2,serve===false,2,games.map(v=>v.firstParticipantScore));
+ const bestOf=matchBestOf(live,d.details,apiConfig,q);
+ heading('SCOREBOARD',`Game ${Math.min(bestOf,Math.max(1,Number(sc.index??(games.length-1))+1))} (Best of ${bestOf})`);
+ $('content').innerHTML=row(first,current.firstParticipantScore??'–',games.map(v=>v.firstParticipantScore),g1,serve===true,1,games.map(v=>v.secondParticipantScore),false,bestOf)+row(second,current.secondParticipantScore??'–',games.map(v=>v.secondParticipantScore),g2,serve===false,2,games.map(v=>v.firstParticipantScore),false,bestOf);
  lastLive=String(base.matchId??st.matchId??'');finalUntil=0;finalId=null;sessionStorage.removeItem(key);return;
  }
  if(lastLive&&prev&&String(prev.matchId)===lastLive&&String(finalId)!==lastLive){finalId=String(prev.matchId);finalUntil=now+FINAL_MS;sessionStorage.setItem(key,JSON.stringify({id:finalId,until:finalUntil}))}
  lastLive=null;
- if(prev&&String(prev.matchId)===String(finalId)&&now<finalUntil){const sc=prev.score||{},games=sc.detailedResult||[];heading('FINAL RESULT',`FINAL RESULT · ${prev.className||''} · ${sc.firstParticipantScore??'–'} : ${sc.secondParticipantScore??'–'}`);$('content').innerHTML=row(prev.firstParticipant,'–',games.map(v=>v.firstParticipantScore),sc.firstParticipantScore??'–',false,1,games.map(v=>v.secondParticipantScore))+row(prev.secondParticipant,'–',games.map(v=>v.secondParticipantScore),sc.secondParticipantScore??'–',false,2,games.map(v=>v.firstParticipantScore));return}
- if(finalUntil&&now>=finalUntil){finalUntil=0;finalId=null;sessionStorage.removeItem(key)}
- if(next){heading('NEXT MATCH',['NEXT MATCH',next.className,typeof next.startTime==='string'?next.startTime.slice(11,16):''].filter(Boolean).join(' · '));$('content').innerHTML=row(next.firstParticipant,'–',[],'–',false,1,[],true)+row(next.secondParticipant,'–',[],'–',false,2,[],true);return}
+ if(prev&&String(prev.matchId)===String(finalId)&&now<finalUntil){const sc=prev.score||{},games=sc.detailedResult||[];const bestOf=matchBestOf(prev,d.details,apiConfig,q);heading('FINAL RESULT',`FINAL RESULT · ${prev.className||''} · ${sc.firstParticipantScore??'–'} : ${sc.secondParticipantScore??'–'}`);$('content').innerHTML=row(prev.firstParticipant,'–',games.map(v=>v.firstParticipantScore),sc.firstParticipantScore??'–',false,1,games.map(v=>v.secondParticipantScore),false,bestOf)+row(prev.secondParticipant,'–',games.map(v=>v.secondParticipantScore),sc.secondParticipantScore??'–',false,2,games.map(v=>v.firstParticipantScore),false,bestOf);return}
+ if(finalUntil&&now>=finalUntil){finalUntil=0;finalId=null;sessionStorage.removeItem(key);updateAdMode()}
+ if(next){const bestOf=matchBestOf(next,d.details,apiConfig,q);heading('NEXT MATCH',['NEXT MATCH',next.className,typeof next.startTime==='string'?next.startTime.slice(11,16):''].filter(Boolean).join(' · '));$('content').innerHTML=row(next.firstParticipant,'–',[],'–',false,1,[],true,bestOf)+row(next.secondParticipant,'–',[],'–',false,2,[],true,bestOf);return}
  heading('','');$('content').innerHTML='<div class="message">COURT AVAILABLE</div><div class="smallmsg">Waiting for the next match</div>';
+ // No live match or upcoming match: display the rotating advertisement over the court area.
+ // The advertising mode is selected by updateAdMode() at the start of draw().
 }
 function debug(d,error){if(q.get('debug')!=='1')return;document.body.classList.add('debug-on');$('debug').textContent=JSON.stringify({version:'v15',time:new Date().toISOString(),lastFetch:lastFetch?new Date(lastFetch).toISOString():null,error:error||null,liveMatch:!!d?.liveMatch,liveNames:d?.liveMatch?{first:name((d.liveMatch.base||d.liveMatch).firstParticipant),second:name((d.liveMatch.base||d.liveMatch).secondParticipant)}:null,nextMatch:!!d?.nextMatch,nextNames:d?.nextMatch?{first:name(d.nextMatch.firstParticipant),second:name(d.nextMatch.secondParticipant)}:null,raw:d},null,2)}
 const demo={details:{courtName:'CT1'},liveMatch:{base:{matchId:7016504,className:'M2',firstParticipant:[{firstName:'Ilvars',lastName:'Auseklis',countryCode:'lv'}],secondParticipant:[{firstName:'Kārlis',lastName:'Martinsons',countryCode:'lv'}]},state:{serve:{isFirstParticipantServing:false},score:{firstParticipantScore:1,secondParticipantScore:1,detailedResult:[{firstParticipantScore:11,secondParticipantScore:8},{firstParticipantScore:9,secondParticipantScore:11},{firstParticipantScore:4,secondParticipantScore:3}]}}},previousMatch:null,nextMatch:{className:'M2',startTime:'2026-11-01T14:30:00',firstParticipant:[{firstName:'Pēteris',lastName:'Grīnbergs',countryCode:'lv'}],secondParticipant:[{firstName:'Aivars',lastName:'Dziļums',countryCode:'lv'}]}};
-async function poll(){if(loading||!configReady)return;if(!rankedinId&&!q.get('demo'))return;loading=true;try{let data;if(q.get('demo')==='live'){data=demo}else if(q.get('demo')==='next'){data={...demo,liveMatch:null}}else{const base=String(apiConfig.apiBaseUrl||'https://live.rankedin.com/api/v1').replace(/\/+$/,'');const url=`${base}/court/${encodeURIComponent(rankedinId)}/scoreboard?t=${Date.now()}`;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);let res;try{res=await fetch(url,{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()}
+async function poll(){if(loading||!configReady)return;if(!rankedinId&&!q.get('demo'))return;loading=true;try{let data;if(q.get('demo')==='live'){data=demo}else if(q.get('demo')==='next'){data={...demo,liveMatch:null}}else if(q.get('demo')==='idle'){data={...demo,liveMatch:null,nextMatch:null}}else{const base=String(apiConfig.apiBaseUrl||'https://live.rankedin.com/api/v1').replace(/\/+$/,'');const url=`${base}/court/${encodeURIComponent(rankedinId)}/scoreboard?t=${Date.now()}`;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);let res;try{res=await fetch(url,{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()}
  if(!data||typeof data!=='object'||!('liveMatch'in data)||!('nextMatch'in data))throw Error('Unexpected API structure');latest=data;lastFetch=Date.now();draw(data);debug(data,null);$('status').textContent=q.get('debug')==='1'?'Updated '+new Date(lastFetch).toLocaleTimeString()+' · Match '+(data.liveMatch?.base?.matchId||'none')+' · v15':'';
  }catch(e){$('status').textContent='API error: '+e.message;debug(latest,e.message);if(!latest){heading('CONNECTION ERROR');$('content').innerHTML='<div class="smallmsg">Cannot load Rankedin data</div>'}}finally{loading=false}}
 (async()=>{await loadApiConfig();await poll();setInterval(async()=>{await loadApiConfig();},CONFIG_REFRESH_MS);})();
 let lastPollAt=0;
 setInterval(()=>{if(!configReady)return;const now=Date.now();if(now-lastPollAt>=REFRESH){lastPollAt=now;poll()}if(latest)draw(latest);if(rankedinId&&lastFetch&&now-lastFetch>REFRESH*3)$('status').textContent='Data not updated — check connection'},1000);
-</script></body></html>
+</script>
+<script>
+/* Fit oversized names and scores to the actual tablet screen, without clipping. */
+(function(){
+  const content=document.getElementById('content');
+  let scheduled=false;
+  function fit(){
+    scheduled=false;
+    const players=[...content.querySelectorAll('.player')];
+    const names=players.map(player=>({player,identity:player.querySelector('.identity'),name:player.querySelector('.name')})).filter(item=>item.identity&&item.name);
+    // One shared font size for both players. Fit the longest line of EITHER player.
+    if(names.length){
+      for(const item of names){
+        item.name.style.fontSize='';
+        for(const line of item.name.querySelectorAll('.name-line'))line.style.letterSpacing='0px';
+      }
+      const base=Math.max(...names.map(item=>parseFloat(getComputedStyle(item.name).fontSize)||40));
+      const constraints=names.map(item=>{
+        const style=getComputedStyle(item.identity);
+        return {...item,lines:[...item.name.querySelectorAll('.name-line')],width:Math.max(20,item.identity.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-14),height:Math.max(20,item.identity.clientHeight-10)};
+      });
+      const fits=(size)=>constraints.every(item=>{
+        item.name.style.fontSize=size+'px';
+        const lineFits=item.lines.every(line=>{
+          const range=document.createRange();range.selectNodeContents(line);
+          return Math.max(range.getBoundingClientRect().width,line.scrollWidth)<=item.width;
+        });
+        return lineFits&&item.name.scrollHeight<=item.height;
+      });
+      let lo=10,hi=Math.max(base,...constraints.map(item=>item.height*.72));
+      for(let i=0;i<14;i++){
+        const mid=(lo+hi)/2;
+        if(fits(mid))lo=mid;else hi=mid;
+      }
+      // Uniform size and tracking: never make the shorter surname appear larger.
+      const sharedSize=Math.max(10,Math.floor(lo-1));
+      constraints.forEach(item=>item.name.style.fontSize=sharedSize+'px');
+      // Use the same modest tracking for all lines; only if BOTH players fit.
+      const trackingFits=(spacing)=>constraints.every(item=>{
+        item.lines.forEach(line=>line.style.letterSpacing=spacing+'px');
+        return item.lines.every(line=>{
+          const range=document.createRange();range.selectNodeContents(line);
+          return Math.max(range.getBoundingClientRect().width,line.scrollWidth)<=item.width;
+        });
+      });
+      let lowTracking=0,highTracking=Math.min(1.8,sharedSize*.022);
+      for(let i=0;i<9;i++){
+        const mid=(lowTracking+highTracking)/2;
+        if(trackingFits(mid))lowTracking=mid;else highTracking=mid;
+      }
+      constraints.forEach(item=>item.lines.forEach(line=>line.style.letterSpacing=lowTracking.toFixed(2)+'px'));
+    }
+    for(const player of players){
+      for(const selector of ['.point-block','.won-number','.game-number']){
+        for(const el of player.querySelectorAll(selector)){
+          el.style.fontSize='';
+          const desired=parseFloat(getComputedStyle(el).fontSize);
+          const availableHeight=selector==='.point-block'?el.clientHeight:selector==='.won-number'?el.parentElement.clientHeight-20:el.parentElement.clientHeight-18;
+          let lo=10,hi=selector==='.point-block'?Math.max(desired,el.clientHeight*.95):desired;
+          for(let i=0;i<10;i++){
+            const mid=(lo+hi)/2;el.style.fontSize=mid+'px';
+            if(el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=Math.max(15,availableHeight)+1)lo=mid;else hi=mid;
+          }
+          el.style.fontSize=Math.floor(lo)+'px';
+        }
+      }
+    }
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(fit)}}
+  new MutationObserver(schedule).observe(content,{childList:true});
+  window.addEventListener('resize',schedule);
+  if(window.ResizeObserver)new ResizeObserver(schedule).observe(content);
+  schedule();
+})();
+</script>
+</body></html>
