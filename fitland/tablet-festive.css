@@ -27,7 +27,7 @@
 .court-tablet.winner-mode #mode{font-size:clamp(32px,min(7vw,10vh),112px);padding:0;text-shadow:0 0 24px #d5a04788}
 .winner-card{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1vh;font-family:'Baloo 2','Arial Rounded MT Bold',sans-serif;line-height:1.04}
 .winner-trophy{font-size:clamp(30px,8vh,100px)}
-.winner-name{font-family:Arial,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,min(9vw,15vh),150px);max-width:96%;overflow-wrap:anywhere;color:white;text-shadow:0 0 22px #d5a04766}
+.winner-name{font-family:'Baloo 2','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(28px,min(9vw,15vh),150px);max-width:96%;overflow-wrap:anywhere;color:white;text-shadow:0 0 22px #d5a04766}
 .winner-team,.winner-bonus{font-size:clamp(18px,4vh,52px);color:#f4d28b;font-weight:800}
 .winner-score{font-size:clamp(32px,9vh,110px);font-weight:800}
 .court-tablet.winner-mode #ads{display:none}

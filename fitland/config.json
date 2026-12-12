@@ -14,5 +14,5 @@
   "santaPoint": false,
   "refreshSeconds": 5,
   "snow": true,
-  "ads": []
+  "organizers": []
 }
