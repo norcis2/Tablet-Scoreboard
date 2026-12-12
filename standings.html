@@ -1,0 +1,12 @@
+<!doctype html><html lang="lv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Santa’s Reindeer Race</title><link rel="stylesheet" href="christmas.css"><link rel="stylesheet" href="race-festive.css"><style>
+body.standings-only{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column}
+.standings-only header{padding:.5vh 2vw;flex:none}
+.standings-only main{padding:.5vh 1vw;flex:1;min-height:0;display:flex;flex-direction:column}
+.standings-only #progress{line-height:1.15;margin:0 0 .4vh}
+.standings-only .race-layout{height:auto;flex:1;min-height:0}
+.standings-only .table{padding:.5vh 1vw;overflow:visible;display:flex;flex-direction:column;min-height:0}
+.standings-only h2{margin:0 0 .4vh;line-height:1.1}
+.standings-only .teamrow{padding:.15vh .5vw;line-height:1.08;font-size:clamp(16px,min(3vw,5.4vh),48px)}
+.standings-only #awards{margin-top:.5vh;line-height:1.15;font-size:clamp(16px,2.8vh,30px);overflow-wrap:anywhere}
+.standings-only footer{padding:.4vh 1vw;line-height:1.1;flex:none}
+</style><body class="standings-only"><header><h1>Santa’s Reindeer Race</h1><span>Christmas Squash Party 2026</span></header><main><div id="progress"></div><div class="race-layout"><section class="table"><h2>Komandu kopvērtējums</h2><div class="teamrow"><span>Vieta / Komanda</span><b>Punkti</b></div><div id="rows"></div><div id="awards"></div></section><section class="track" id="track"><svg class="forest" viewBox="0 0 800 200" preserveAspectRatio="none"><circle cx="680" cy="40" r="24" fill="#fff1cd"/><path d="M0 150L120 30 220 140 350 10 500 145 620 45 800 150V200H0Z" fill="#9eb9cf"/><path d="M300 60L350 10 400 60 350 45Z" fill="white"/><g id="trees"></g></svg><div class="finish"></div><div class="santa">🎅🎁</div></section></div></main><footer id="status">Notiek savienojuma izveide…</footer><script src="rankedin.js"></script><script src="race.js"></script></body></html>
