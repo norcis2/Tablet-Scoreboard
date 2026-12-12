@@ -17,7 +17,7 @@
   "bestOf": 3,
   "bestOfByCourt": {},
   "bestOfConfig": {
-    "default": 5,
+    "default": 3,
     "byClass": {},
     "byStage": {},
     "byGroup": {},
