@@ -1,4 +1,4 @@
-{"tournamentId": null,
+{"tournamentId": 76938,
 "groupStandings": {
   "enabled": true,
   "refreshSeconds": 30
@@ -6,15 +6,15 @@
   "apiBaseUrl": "https://live.rankedin.com/api/v1",
   "refreshSeconds": 5,
   "courts": {
-    "1": null,
-    "2": null,
+    "1": 202371,
+    "2": 202372,
     "3": null,
     "4": null,
     "5": null,
     "6": null,
     "7": null
  },
-  "bestOf": 5,
+  "bestOf": 3,
   "bestOfByCourt": {},
   "bestOfConfig": {
     "default": 5,
