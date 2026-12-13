@@ -5,20 +5,23 @@
       "color": "#e74353",
       "players": [
         "A. Balčuna",
-        "E. Belozuba",
+        "E. Šveida",
         "K. Zacepina",
         "R. Moris",
-        "V. Simane"
+        "A. Januševskis",
+        "I. Smite"
       ]
     },
     {
       "name": "Steidzīgais",
       "color": "#e9b64d",
       "players": [
-        "A. Januševskis",
+        "V. Simane",
         "E. Masalska",
         "L. Heins",
-        "R. Rikmanis"
+        "R. Rikmanis",
+        "A. Bartkēviča",
+        "L. Ekša"
       ]
     },
     {
@@ -26,9 +29,12 @@
       "color": "#408ee0",
       "players": [
         "D. Borisovs",
-        "E. Šveida",
+        "E. Belozuba",
         "L. Vaivads",
-        "R. Zimelis"
+        "R. Zimelis",
+        "L. Lasenberga",
+        "S. Auguste-Šole",
+        "O. Aizkalna"
       ]
     }
   ]
