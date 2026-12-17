@@ -1,1 +1,19 @@
-{"tournamentId":76621,"classId":null,"drawStage":0,"drawStrength":0,"drawsApiBase":"https://api.rankedin.com/v1/tournament/","refreshSeconds":5,"drawRefreshSeconds":15,"snow":true,"sound":false,"ads":[],"organizers":[],"finishConfirmed":false}
+{
+  "tournamentId": 76621,
+  "tournamentName": "Christmas Squash Party 2026",
+  "apiBaseUrl": "https://live.rankedin.com/api/v1",
+  "drawApiBaseUrl": "https://api.rankedin.com/v1/tournament",
+  "courts": {},
+  "bestOf": 3,
+  "santaPoint": true,
+  "santaPointValue": 1,
+  "gamePointLimit": 11,
+  "refreshSeconds": 5,
+  "drawRefreshSeconds": 30,
+  "finalSeconds": 180,
+  "winnerSeconds": 15,
+  "raceTargetPoints": 0,
+  "snow": true,
+  "sound": false,
+  "organizers": []
+}

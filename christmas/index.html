@@ -1,1 +1,73 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Squash Party 2026</title><link rel="stylesheet" href="christmas.css"><link rel="stylesheet" href="tablet-festive.css?v=09"><body class="court-tablet"><header><h1>Christmas Squash Party 2026</h1><span id="court"></span></header><main><div id="mode">Connecting…</div><div id="players"></div><div id="ads"></div></main><footer><span id="status"></span> · Powered by Rankedin</footer><script src="rankedin.js"></script><script src="christmas.js?v=09"></script></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Squash Party 2026</title><link rel="stylesheet" href="christmas.css?v=020"><link rel="stylesheet" href="tablet-festive.css?v=020"><link rel="stylesheet" href="original-tablet.css?v=020"><body class="court-tablet"><main><header><div class="brand-header"><div id="organizers" class="organizers"></div><h1>Christmas Squash Party 2026</h1></div><span id="court"></span></header><div id="mode">Connecting…</div><div id="players"></div><footer><span id="status"></span> · Powered by Rankedin</footer></main><script src="rankedin.js?v=020"></script><script src="christmas.js?v=020"></script><script>/* Fit oversized names and scores to the actual tablet screen, without clipping. */
+(function(){
+  const content=document.getElementById('players');
+  let scheduled=false;
+  function fit(){
+    scheduled=false;
+    const players=[...content.querySelectorAll('.player')];
+    const names=players.map(player=>({player,identity:player.querySelector('.identity'),name:player.querySelector('.name')})).filter(item=>item.identity&&item.name);
+    // One shared font size for both players. Fit the longest line of EITHER player.
+    if(names.length){
+      for(const item of names){
+        item.name.style.fontSize='';
+        for(const line of item.name.querySelectorAll('.name-line'))line.style.letterSpacing='0px';
+      }
+      const base=Math.max(...names.map(item=>parseFloat(getComputedStyle(item.name).fontSize)||40));
+      const constraints=names.map(item=>{
+        const style=getComputedStyle(item.identity);
+        return {...item,lines:[...item.name.querySelectorAll('.name-line')],width:Math.max(20,item.identity.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-14),height:Math.max(20,item.identity.clientHeight-(item.identity.querySelector('.team')?.offsetHeight||0)-10)};
+      });
+      const fits=(size)=>constraints.every(item=>{
+        item.name.style.fontSize=size+'px';
+        const lineFits=item.lines.every(line=>{
+          const range=document.createRange();range.selectNodeContents(line);
+          return Math.max(range.getBoundingClientRect().width,line.scrollWidth)<=item.width;
+        });
+        return lineFits&&item.name.scrollHeight<=item.height;
+      });
+      let lo=10,hi=Math.max(base,...constraints.map(item=>item.height*.72));
+      for(let i=0;i<14;i++){
+        const mid=(lo+hi)/2;
+        if(fits(mid))lo=mid;else hi=mid;
+      }
+      // Uniform size and tracking: never make the shorter surname appear larger.
+      const sharedSize=Math.max(10,Math.floor(lo-1));
+      constraints.forEach(item=>item.name.style.fontSize=sharedSize+'px');
+      // Use the same modest tracking for all lines; only if BOTH players fit.
+      const trackingFits=(spacing)=>constraints.every(item=>{
+        item.lines.forEach(line=>line.style.letterSpacing=spacing+'px');
+        return item.lines.every(line=>{
+          const range=document.createRange();range.selectNodeContents(line);
+          return Math.max(range.getBoundingClientRect().width,line.scrollWidth)<=item.width;
+        });
+      });
+      let lowTracking=0,highTracking=Math.min(1.8,sharedSize*.022);
+      for(let i=0;i<9;i++){
+        const mid=(lowTracking+highTracking)/2;
+        if(trackingFits(mid))lowTracking=mid;else highTracking=mid;
+      }
+      constraints.forEach(item=>item.lines.forEach(line=>line.style.letterSpacing=lowTracking.toFixed(2)+'px'));
+    }
+    for(const player of players){
+      for(const selector of ['.point-block','.won-number','.game-number']){
+        for(const el of player.querySelectorAll(selector)){
+          el.style.fontSize='';
+          const desired=parseFloat(getComputedStyle(el).fontSize);
+          const availableHeight=selector==='.point-block'?el.clientHeight:selector==='.won-number'?el.parentElement.clientHeight-20:el.parentElement.clientHeight-18;
+          let lo=10,hi=selector==='.point-block'?Math.max(desired,el.clientHeight*.95):desired;
+          for(let i=0;i<10;i++){
+            const mid=(lo+hi)/2;el.style.fontSize=mid+'px';
+            if(el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=Math.max(15,availableHeight)+1)lo=mid;else hi=mid;
+          }
+          el.style.fontSize=Math.floor(lo)+'px';
+        }
+      }
+    }
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(fit)}}
+  new MutationObserver(schedule).observe(content,{childList:true});
+  window.addEventListener('resize',schedule);
+  if(window.ResizeObserver)new ResizeObserver(schedule).observe(content);
+  schedule();
+})();
+</script></body></html>

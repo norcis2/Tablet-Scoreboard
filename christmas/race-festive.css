@@ -1,2 +1,2 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap');
-body, body * { font-family: 'Baloo 2', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif; }
+@import url('fonts/nunito.css');
+body, body * { font-family: 'Nunito', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif; }

@@ -1,0 +1,8 @@
+{
+  "teams": [
+    {"name":"Rūdolfs","color":"#e74353","players":[{"id":null,"name":"Full name 1"},{"id":null,"name":"Full name 2"},{"id":null,"name":"Full name 3"},{"id":null,"name":"Full name 4"},{"id":null,"name":"Full name 5"}]},
+    {"name":"Steidzīgais","color":"#e9b64d","players":[{"id":null,"name":"Full name 6"},{"id":null,"name":"Full name 7"},{"id":null,"name":"Full name 8"},{"id":null,"name":"Full name 9"},{"id":null,"name":"Full name 10"}]},
+    {"name":"Komēta","color":"#408ee0","players":[{"id":null,"name":"Full name 11"},{"id":null,"name":"Full name 12"},{"id":null,"name":"Full name 13"},{"id":null,"name":"Full name 14"},{"id":null,"name":"Full name 15"}]},
+    {"name":"Dejotājs","color":"#36a979","players":[{"id":null,"name":"Full name 16"},{"id":null,"name":"Full name 17"},{"id":null,"name":"Full name 18"},{"id":null,"name":"Full name 19"},{"id":null,"name":"Full name 20"}]}
+  ]
+}

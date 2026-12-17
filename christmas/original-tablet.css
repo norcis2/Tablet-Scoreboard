@@ -1,0 +1,253 @@
+
+:root{font-family:Arial,Helvetica,sans-serif;color:#fff;background:#071426}*{box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}body{margin:0;background:#071426}main{width:100%;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:clamp(14px,2vw,30px);gap:clamp(12px,2vh,25px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:clamp(19px,2.4vw,36px);font-weight:750}.rule{height:3px;background:linear-gradient(to right,#ee0039 40%,#aebbd0 40%)}
+.mode{display:none}.sub{display:none}.content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.5vh,16px)}
+.player{display:grid;grid-template-columns:minmax(0,44%) minmax(100px,14%) minmax(0,33%) minmax(76px,9%);background:#f5f7fa;color:#081528;border-radius:15px;overflow:hidden;min-height:0;flex:1;border-left:clamp(8px,1.2vw,18px) solid #aeb9ca}
+.player.serving{border-left-color:#ef0039}.identity{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2.3vw,36px)}.flag-above{height:29px;display:flex;align-items:center;gap:8px;margin-bottom:5px}.flag-icon{width:36px;height:24px;object-fit:cover;border:1px solid #d1d7df;border-radius:2px;display:block}.flag-code{font-size:13px;font-weight:800;color:#465a76;letter-spacing:.07em;display:none}.flag-above.fallback .flag-code{display:inline}.player-label{color:#465a76;font-size:clamp(14px,1.5vw,22px);font-weight:800;margin-bottom:clamp(5px,1.3vh,14px)}.name{font-size:clamp(24px,3.7vw,64px);font-weight:900;line-height:1.06;overflow-wrap:anywhere}.country{font-size:clamp(11px,1vw,16px);color:#718096;margin-top:8px}.serve{color:#ed003a;font-size:.6em;margin-left:9px;vertical-align:middle}
+.point-block{border-left:1px solid #dbe1e9;border-right:1px solid #dbe1e9;display:flex;align-items:center;justify-content:center;font-size:clamp(75px,11vw,190px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.serving .point-block{background:#ed0039;color:#fff}
+.games-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:clamp(5px,1vw,18px) clamp(3px,.7vw,12px)}.game-cell{text-align:center;border-right:1px solid #d8e0ea;min-width:0}.game-cell:last-child{border-right:0}.game-label{font-weight:800;color:#536783;font-size:clamp(12px,1.35vw,21px);margin-bottom:12px}.game-number{font-weight:900;font-size:clamp(24px,3.2vw,55px);font-variant-numeric:tabular-nums}.game-number.won{background:#ffdbe2;border-radius:7px;display:inline-block;padding:4px 5px}
+.won-games{border-left:1px solid #dbe1e9;display:flex;flex-direction:column;align-items:center;justify-content:center}.won-label{font-weight:800;color:#526681;font-size:clamp(11px,1.2vw,19px)}.won-number{font-size:clamp(60px,8vw,140px);font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.next .point-block,.next .games-grid,.next .won-games{opacity:.35}.center{text-align:center;color:#ef5476;font-weight:800;font-size:26px}.message{text-align:center;font-size:clamp(35px,7vw,90px);font-weight:900}.smallmsg{text-align:center;color:#b8c7d9;font-size:clamp(18px,2.6vw,34px)}
+footer{text-align:center;color:#b7c3d5;font-size:clamp(12px,1vw,17px);display:flex;justify-content:center;align-items:center;gap:5px;padding:5px}.rankedin-logo{height:1.05em;width:auto;max-width:110px;object-fit:contain;vertical-align:middle}.rankedin-text{font-weight:700}.status{position:fixed;bottom:5px;right:8px;font-size:11px;color:#ffb3b3}.debug{position:fixed;top:0;left:0;right:0;max-height:40vh;overflow:auto;background:#101010;color:#afa;font:12px monospace;padding:12px;z-index:10;white-space:pre-wrap;display:none}body.debug-on .debug{display:block}
+@media(max-width:850px){.player{grid-template-columns:minmax(0,39%) minmax(72px,17%) minmax(0,33%) minmax(55px,11%)}.identity{padding:12px}.name{font-size:clamp(19px,3.6vw,34px)}.point-block{font-size:clamp(55px,10vw,105px)}.game-label{margin-bottom:6px}.game-number{font-size:clamp(17px,3vw,30px)}.won-number{font-size:clamp(42px,7vw,76px)}}
+@media(max-width:520px){main{padding:8px}.player{min-height:0;grid-template-columns:minmax(0,40%) minmax(65px,18%) minmax(0,31%) minmax(45px,11%)}.name{font-size:clamp(17px,4.2vw,25px)}.game-label{font-size:9px}.game-number{font-size:17px}.won-label{font-size:9px}.won-number{font-size:39px}}
+
+header{min-height:clamp(54px,8vh,94px)}
+.brand-header{display:flex;align-items:center;gap:clamp(10px,1.5vw,22px);min-width:0;flex:1}
+#tournament{font-size:clamp(19px,2.5vw,39px);font-weight:850;line-height:1.1;overflow-wrap:anywhere}
+#court{font-size:clamp(15px,1.8vw,28px);white-space:nowrap;text-align:right}
+.organizers{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.organizers:empty{display:none}
+.organizer-logo{height:clamp(38px,6.2vh,70px);max-width:clamp(60px,8vw,125px);object-fit:contain}
+.sponsor-section{height:clamp(52px,12dvh,135px);flex-shrink:0}
+.sponsor-section[hidden]{display:none}
+.sponsor-display{height:100%;display:flex;align-items:stretch;gap:clamp(8px,1.2vw,18px)}
+.sponsor-tile{background:#f5f7fa;border-radius:12px;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:clamp(7px,1.2vw,15px);overflow:hidden}
+.sponsor-tile img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
+.sponsor-tile.general{flex:1.15}
+.sponsor-tile.general-only{flex:1}
+.sponsor-tile.sponsor-missing{color:#10233e;font-weight:700;font-size:clamp(14px,2vw,26px)}
+footer{justify-content:flex-end;text-align:right;margin-top:auto;padding:0 4px;font-size:clamp(11px,1vw,15px)}
+main:has(.sponsor-section:not([hidden])) .player{min-height:0}
+@media(max-width:850px){.organizer-logo{height:42px;max-width:65px}.sponsor-section{height:clamp(45px,11dvh,80px)}.brand-header{gap:8px}#tournament{font-size:clamp(16px,2.7vw,25px)}#court{font-size:clamp(12px,1.8vw,18px)}main:has(.sponsor-section:not([hidden])) .player{min-height:0}}
+@media(max-height:650px){main{padding:8px 14px;gap:5px}header{min-height:35px}.organizer-logo{height:32px}.flag-above{height:20px;margin-bottom:1px}.flag-icon{width:28px;height:18px}.identity{padding:6px 12px}.name{font-size:clamp(17px,3vw,38px)}.point-block{font-size:clamp(42px,8vw,105px)}.game-label{margin-bottom:3px}.game-number{font-size:clamp(16px,2.5vw,35px)}.won-number{font-size:clamp(35px,6vw,80px)}.sponsor-section{height:clamp(45px,12dvh,80px)}footer{font-size:11px}}
+@media(orientation:portrait){main{gap:8px}.player{grid-template-columns:minmax(0,39%) minmax(60px,19%) minmax(0,31%) minmax(40px,11%)}.name{font-size:clamp(16px,3.7vw,35px)}.point-block{font-size:clamp(42px,9vw,110px)}.game-label{font-size:clamp(8px,1.6vw,15px)}.game-number{font-size:clamp(14px,2.6vw,30px)}.won-number{font-size:clamp(32px,7vw,80px)}}
+
+/* Tablet readability test: larger names and scores, all existing elements retained. */
+@media (orientation:landscape) and (min-width:700px){
+ .player{grid-template-columns:minmax(0,43%) minmax(88px,16%) minmax(0,32%) minmax(66px,9%)}
+ .identity{padding:clamp(6px,1.1vw,18px)}
+ .name{font-size:clamp(32px,4.8vw,82px);line-height:1.02;overflow-wrap:anywhere}
+ .point-block{font-size:clamp(84px,13vw,215px)}
+ .game-label{font-size:clamp(12px,1.5vw,24px);margin-bottom:clamp(2px,.7vh,9px)}
+ .game-number{font-size:clamp(25px,3.9vw,66px)}
+ .won-label{font-size:clamp(12px,1.4vw,22px)}
+ .won-number{font-size:clamp(65px,9.5vw,160px)}
+ .games-grid{padding:4px 2px}
+ .game-number.won{padding:2px}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:650px){
+ .name{font-size:clamp(30px,4.1vw,60px)}
+ .point-block{font-size:clamp(78px,11vw,145px)}
+ .game-number{font-size:clamp(23px,3.3vw,45px)}
+ .won-number{font-size:clamp(58px,8vw,110px)}
+}
+
+/* XL TABLET DISPLAY: prioritise names, current points, then games won and game history. */
+main{padding:clamp(3px,.45vw,9px);gap:clamp(3px,.6vh,8px)}
+header{min-height:clamp(34px,5.5vh,65px);gap:5px}
+.brand-header{gap:6px}#tournament{font-size:clamp(18px,2.15vw,32px)}#court{font-size:clamp(15px,1.7vw,25px)}
+.organizer-logo{height:clamp(30px,5.3vh,60px)}
+.rule{height:2px;flex-shrink:0}
+.content{gap:clamp(3px,.65vh,8px)}
+.player{grid-template-columns:minmax(0,47%) minmax(0,18%) minmax(0,26%) minmax(0,9%);border-radius:8px;border-left-width:clamp(5px,.6vw,10px)}
+.identity{padding:3px clamp(4px,.65vw,12px)}
+.flag-above{height:clamp(22px,3.6vh,34px);margin-bottom:2px;gap:4px;flex-shrink:0}
+.flag-icon{width:clamp(31px,3.3vw,44px);height:clamp(21px,2.2vw,29px)}
+.name{font-size:clamp(36px,5.4vw,105px);line-height:.99;letter-spacing:-.035em;overflow-wrap:normal;word-break:normal;hyphens:none}
+.point-block{font-size:clamp(74px,11.8vw,210px);line-height:.95;min-width:0;overflow:hidden}
+.games-grid{padding:2px 1px;gap:0}
+.game-cell{padding:0 1px}
+.game-label{font-size:clamp(10px,1.08vw,18px);margin-bottom:clamp(2px,.4vh,6px)}
+.game-number{font-size:clamp(22px,2.85vw,51px);line-height:1.05}
+.game-number.won{padding:2px 1px;border-radius:4px}
+.won-label{font-size:clamp(10px,1.05vw,18px)}
+.won-number{font-size:clamp(57px,7.8vw,135px);line-height:1}
+.sponsor-section{height:clamp(55px,15dvh,170px)}
+.sponsor-display{gap:5px}.sponsor-tile{padding:3px;border-radius:6px}
+footer{padding:0 2px;font-size:clamp(10px,.9vw,14px);margin-top:0}
+@media(max-width:850px){
+ .player{grid-template-columns:minmax(0,45%) minmax(0,19%) minmax(0,27%) minmax(0,9%)}
+ .identity{padding:2px 5px}.name{font-size:clamp(31px,5.1vw,70px)}
+ .point-block{font-size:clamp(66px,11vw,150px)}
+ .game-label{font-size:clamp(9px,1.1vw,15px);margin-bottom:2px}
+ .game-number{font-size:clamp(18px,2.8vw,37px)}
+ .won-label{font-size:clamp(9px,1vw,15px)}.won-number{font-size:clamp(48px,7.5vw,100px)}
+ .sponsor-section{height:clamp(48px,14dvh,125px)}
+}
+@media(max-height:650px){
+ main{padding:3px 6px;gap:3px}header{min-height:28px}
+ .organizer-logo{height:clamp(24px,5vh,38px)}
+ .flag-above{height:21px;margin-bottom:1px}.flag-icon{width:29px;height:19px}
+ .identity{padding:2px 6px}.name{font-size:clamp(30px,5vw,78px)}
+ .point-block{font-size:clamp(64px,10.8vw,150px)}
+ .game-label{font-size:clamp(9px,1vw,14px);margin-bottom:1px}
+ .game-number{font-size:clamp(18px,2.65vw,40px)}
+ .won-number{font-size:clamp(45px,7.2vw,105px)}
+ .sponsor-section{height:clamp(44px,14dvh,100px)}
+}
+@media(orientation:portrait){
+ .player{grid-template-columns:minmax(0,43%) minmax(0,21%) minmax(0,27%) minmax(0,9%)}
+ .name{font-size:clamp(28px,4.9vw,68px)}
+ .point-block{font-size:clamp(54px,10vw,135px)}
+ .game-number{font-size:clamp(16px,2.5vw,35px)}
+ .won-number{font-size:clamp(38px,7vw,95px)}
+}
+
+/* XXL: two-line player names, larger live points, retain flags and all columns. */
+.name{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:clamp(42px,6.9vw,125px);line-height:.96;letter-spacing:-.04em;min-width:0;width:100%}
+.name-line{display:block;white-space:nowrap;max-width:none;font-size:inherit}
+.name-line.family{font-weight:900}
+.serve{position:absolute;right:2px;bottom:2px;font-size:22px;margin:0}
+.identity{position:relative}
+.point-block{font-size:clamp(100px,15vw,270px);letter-spacing:-.065em}
+@media(max-width:850px){.name{font-size:clamp(37px,6.3vw,95px)}.point-block{font-size:clamp(84px,14vw,220px)}}
+@media(max-height:650px){.name{font-size:clamp(35px,6.2vw,95px)}.point-block{font-size:clamp(82px,14vw,220px)}}
+@media(orientation:portrait){.name{font-size:clamp(32px,5.7vw,85px)}.point-block{font-size:clamp(70px,13vw,180px)}}
+
+/* XXXL: no flag, maximize two-line name and live points. */
+main{padding:2px 4px;gap:2px}
+.content{gap:3px}
+.player{grid-template-columns:minmax(0,48%) minmax(0,24%) minmax(0,21%) minmax(0,7%);border-left-width:5px}
+.identity{padding:0 3px;justify-content:center}
+.name{font-size:clamp(55px,10vw,220px);line-height:.92;letter-spacing:-.055em}
+.name-line{line-height:.94}
+.point-block{font-size:clamp(140px,23vw,410px);letter-spacing:-.07em}
+.games-grid{padding:0}
+.game-cell{padding:0}
+.game-label{margin-bottom:1px;font-size:clamp(9px,.9vw,15px)}
+.game-number{font-size:clamp(22px,2.6vw,52px)}
+.won-number{font-size:clamp(55px,7.7vw,150px)}
+.won-label{font-size:clamp(9px,.9vw,15px)}
+.sponsor-section{height:clamp(50px,14dvh,155px)}
+@media(max-width:850px){.player{grid-template-columns:minmax(0,46%) minmax(0,25%) minmax(0,22%) minmax(0,7%)}.name{font-size:clamp(45px,9vw,155px)}.point-block{font-size:clamp(120px,21vw,300px)}}
+@media(max-height:650px){.identity{padding:0 3px}.name{font-size:clamp(48px,9vw,170px)}.point-block{font-size:clamp(110px,21vw,320px)}}
+@media(orientation:portrait){.player{grid-template-columns:minmax(0,44%) minmax(0,27%) minmax(0,22%) minmax(0,7%)}.name{font-size:clamp(42px,8vw,145px)}.point-block{font-size:clamp(90px,20vw,270px)}}
+
+/* Tablet landscape 1280 x 640 CSS viewport — optimized for visibility. */
+@media (min-width:1100px) and (max-width:1450px) and (min-height:560px) and (max-height:730px) and (orientation:landscape){
+  main{padding:3px 5px;gap:3px}
+  header{min-height:42px;height:42px;flex-shrink:0;gap:8px}
+  #tournament{font-size:clamp(20px,2.3vw,30px);line-height:1.02}
+  #court{font-size:20px}
+  .organizer-logo{height:37px;max-width:82px}
+  .rule{height:2px;flex-shrink:0}
+  .content{gap:4px;min-height:0;justify-content:stretch}
+  .player{grid-template-columns:minmax(0,44%) minmax(0,26%) minmax(0,23%) minmax(0,7%);border-left-width:5px;border-radius:9px}
+  .identity{padding:0 5px}
+  .name{font-size:110px;line-height:.89;letter-spacing:-.06em}
+  .name-line{line-height:.92}
+  .point-block{font-size:240px;letter-spacing:-.07em}
+  .games-grid{padding:0 2px}
+  .game-label{font-size:11px;margin-bottom:3px}
+  .game-number{font-size:40px}
+  .won-label{font-size:11px}
+  .won-number{font-size:100px;line-height:1}
+  .sponsor-section{height:91px;flex-shrink:0}
+  .sponsor-display{gap:5px}
+  .sponsor-tile{padding:3px;border-radius:7px}
+  footer{height:15px;min-height:15px;font-size:11px;flex-shrink:0}
+}
+
+/* Inverse ONLY the player identity column; all scoring and sponsor panels unchanged. */
+.player .identity{background:#101010;color:#ffffff}
+.player .identity .name,.player .identity .name-line{color:#ffffff}
+.player .identity .serve{color:#ff4569}
+
+/* VISUAL DESIGN 2026-11: navy canvas, rounded independent panels, inverse names.
+   Original Rankedin data logic, sponsor rotation and fit-to-space script remain intact. */
+:root{background:#061b30}
+html,body{background:#061b30}
+main{background:linear-gradient(120deg,#06192d,#09233c 60%,#06192d);padding:5px 7px;gap:5px}
+header{color:#fff}
+.rule{background:linear-gradient(to right,#e4003d 36%,#b5c7d9 36%);height:2px}
+.content{gap:7px}
+.player{background:transparent;border:0!important;border-radius:0;overflow:visible;gap:4px;grid-template-columns:minmax(0,44%) minmax(0,18%) minmax(0,29%) minmax(0,9%)}
+.player .identity,.player .point-block,.player .games-grid,.player .won-games{
+ border:1px solid #c4d0de;border-radius:13px;min-width:0;overflow:hidden;
+}
+.player .identity{background:#101010;color:#fff;padding:3px 12px}
+.player .name,.player .name-line{color:#fff;font-weight:900;text-transform:uppercase}
+.player .point-block{background:#f7f9fc;color:#080b12;font-weight:900;letter-spacing:-.055em}
+.player.serving .point-block{background:#d80038;color:#fff;border-color:#f3a1b4}
+.player .games-grid{background:#f7f9fc;color:#0a101a;padding:0 2px}
+.player .game-cell{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.player .game-label{color:#17243b}
+.player .game-number{color:#090d13}
+.player .game-number.won{background:transparent;padding:0}
+.player .won-games{background:#f7f9fc;color:#090d13}
+.player .won-label{color:#293a54}
+.player .won-number{color:#070a10}
+.sponsor-tile{border-radius:12px}
+footer{color:#d5e0ed}
+@media (min-width:1100px) and (max-width:1450px) and (min-height:560px) and (max-height:730px) and (orientation:landscape){
+ main{padding:5px 7px;gap:5px}
+ header{height:50px;min-height:50px}
+ .content{gap:7px}
+ .player{grid-template-columns:minmax(0,44%) minmax(0,18%) minmax(0,29%) minmax(0,9%)}
+ .identity{padding:2px 10px}
+ .name{font-size:105px}
+ .point-block{font-size:220px}
+ .games-grid{padding:0 2px}
+ .game-label{font-size:16px;margin-bottom:5px}
+ .game-number{font-size:44px}
+ .won-number{font-size:95px}
+ .sponsor-section{height:87px}
+ footer{height:15px;min-height:15px}
+}
+@media(max-width:1099px){
+ .player{gap:3px}
+ .player .identity,.player .point-block,.player .games-grid,.player .won-games{border-radius:8px}
+}
+
+/* One large sponsor banner at a time; cross-fade without simultaneous logos. */
+.sponsor-section{overflow:hidden}
+.sponsor-display{position:relative;display:block;height:100%;width:100%;overflow:hidden;
+ background:#f5f7fa;border-radius:12px;isolation:isolate}
+.sponsor-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ padding:3px 10px;opacity:0;transition:opacity var(--fade-duration,1200ms) ease-in-out;
+ background:#f5f7fa;color:#10233e;font-size:clamp(20px,3vw,44px);font-weight:800;text-align:center}
+.sponsor-slide.is-visible{opacity:1}
+.sponsor-slide img{width:100%;height:100%;object-fit:contain;display:block}
+@media(prefers-reduced-motion:reduce){.sponsor-slide{transition-duration:0ms}}
+
+/* FIX: keep extreme letters safely inside the rounded identity panel. */
+.player .identity{padding-left:12px!important;padding-right:17px!important}
+.player .name{max-width:100%;min-width:0}
+.player .name-line{max-width:none!important;width:max-content;white-space:nowrap}
+
+/* Serving player: bright green instead of red. */
+.player.serving .point-block{background:#39f15d!important;color:#06180a!important;border-color:#86ff9a!important}
+/* Readable serving indicator on black name panel. */
+.player .serve{color:#39f15d!important}
+
+/* Empty-court ads: retain the tournament header and use a dedicated image set. */
+.rule{background:#aebdd1!important}
+main.idle-ad #mode,main.idle-ad #sub,main.idle-ad #content,main.idle-ad footer{display:none!important}
+main.idle-ad .sponsor-section{display:block!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;width:100%;margin:0!important}
+main.idle-ad .sponsor-display{height:100%;width:100%;border-radius:15px;background:#f5f7fa}
+main.idle-ad .sponsor-slide{padding:10px 14px;font-size:clamp(40px,7vw,100px)}
+main.idle-ad .sponsor-slide img{object-fit:contain;width:100%;height:100%}
+
+body.court-tablet{height:100dvh;overflow:hidden} .court-tablet main{height:100dvh;display:flex;flex-direction:column;gap:5px;padding:5px 7px} .court-tablet header{padding:0 5px;flex:none;background:transparent} .court-tablet h1{font-size:clamp(18px,2.3vw,32px);margin:0;color:#f4d28b} .court-tablet #mode{font-size:clamp(16px,2vw,28px);padding:0;text-align:center;color:#f4d28b;flex:none} #players{display:flex;flex-direction:column;flex:1;min-height:0;gap:7px} .player{margin:0;align-items:stretch} .player .identity{justify-content:flex-start;display:flex;flex-direction:column;min-height:0} .player .team{flex:none;font:800 clamp(12px,1.5vw,24px)/1.15 Arial,sans-serif;color:#f4d28b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .player .name{flex:1;min-height:0;justify-content:center} #ads:empty{display:none} #ads{height:12vh;flex:none;text-align:center} #ads img,#ads video{height:100%;max-width:100%;object-fit:contain} footer{flex:none} .snow{pointer-events:none} .court-tablet .player .name{font-family:Arial,Helvetica,sans-serif} .court-tablet .message{margin:auto;padding:0} .court-tablet .player{grid-template-columns:minmax(0,44fr) minmax(0,18fr) minmax(0,29fr) minmax(0,9fr)}
+
+/* v0.12: no sponsor area; all remaining height belongs to the match. */
+.court-tablet #ads,.court-tablet .sponsor-section{display:none!important}
+.court-tablet #players{flex:1 1 0;min-height:0}
+.court-tablet .player{flex:1 1 0;min-height:0}
+.court-tablet .brand-header{display:flex;align-items:center;min-width:0;gap:8px}
+.court-tablet .organizers:empty{display:none}
+.court-tablet.winner-mode .winner-card,.court-tablet.winner-mode .winner-name,.court-tablet.winner-mode #mode{font-family:'Nunito','Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:800}
+
+.court-tablet.santa-mode #mode{color:#ffe0a0;font-size:clamp(28px,min(6vw,9vh),78px);animation:pulse 1.2s infinite alternate;line-height:1.04}.court-tablet.santa-mode{background:radial-gradient(ellipse at 50% 20%,#791d35,#190f25 80%)!important}.court-tablet.winner-mode #mode{font-size:clamp(32px,min(7vw,10vh),112px);font-family:Nunito,sans-serif}.court-tablet .player .game-label{font-size:clamp(9px,1.15vw,18px)}
