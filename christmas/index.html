@@ -9,7 +9,117 @@ body.court-tablet.winner-mode .winner-score{
   font-variant-numeric:tabular-nums;
   letter-spacing:-.055em;
 }
-</style><body class="court-tablet"><main><header><div class="brand-header"><div id="organizers" class="organizers"></div><h1>Christmas Squash Party 2026</h1></div><span id="court"></span></header><div id="mode">Connecting…</div><div id="players"></div><footer><span id="status"></span> · Powered by Rankedin</footer></main><script src="rankedin.js?v=020"></script><script src="scoring.js?v=020"></script><script src="christmas.js?v=021"></script><script>/* Fit oversized names and scores to the actual tablet screen, without clipping. */
+
+/* v0.23: heavier, rounded headline only. Font embedded so it loads even without fonts/ on the host. */
+@font-face{
+ font-family:"Party Winner Rounded";
+ src:url("data:font/ttf;base64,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AAEECQADACwAtgADAAEECQAEABYA4gADAAEECQAFABoA+AADAAEECQAGABYBEgADAAEECQAIABgBKAADAAEECQAJABgBKAADAAEECQALADIBQAADAAEECQAMADIBQAADAAEECQANASIBcgADAAEECQAOADYClAADAAEECQAZAAwAogADAAEECQEAAAwCygADAAEECQEBAAwC1gADAAEECQEHAAgArgADAAEECQEhAAoC4gBDAG8AcAB5AHIAaQBnAGgAdAAgADIAMAAxADQAIABUAGgAZQAgAE4AdQBuAGkAdABvACAAUAByAG8AagBlAGMAdAAgAEEAdQB0AGgAbwByAHMAIAAoAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AZwBvAG8AZwBsAGUAZgBvAG4AdABzAC8AbgB1AG4AaQB0AG8AKQBOAHUAbgBpAHQAbwBCAG8AbABkADMALgA2ADAAMgA7AE4ATwBOAEUAOwBOAHUAbgBpAHQAbwAtAEIAbwBsAGQATgB1AG4AaQB0AG8AIABCAG8AbABkAFYAZQByAHMAaQBvAG4AIAAzAC4ANgAwADIATgB1AG4AaQB0AG8ALQBCAG8AbABkAFYAZQByAG4AbwBuACAAQQBkAGEAbQBzAGgAdAB0AHAAOgAvAC8AdwB3AHcALgBzAGEAbgBzAG8AeAB5AGcAZQBuAC4AYwBvAG0AVABoAGkAcwAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABpAHMAIABsAGkAYwBlAG4AcwBlAGQAIAB1AG4AZABlAHIAIAB0AGgAZQAgAFMASQBMACAATwBwAGUAbgAgAEYAbwBuAHQAIABMAGkAYwBlAG4AcwBlACwAIABWAGUAcgBzAGkAbwBuACAAMQAuADEALgAgAFQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAaQBzACAAYQB2AGEAaQBsAGEAYgBsAGUAIAB3AGkAdABoACAAYQAgAEYAQQBRACAAYQB0ADoAIABoAHQAdABwAHMAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBPAEYATABoAHQAdABwAHMAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBPAEYATABXAGUAaQBnAGgAdABJAHQAYQBsAGkAYwBSAG8AbQBhAG4AAAADAAAAAAAA/7AAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAf//AA8AAQAAAAwAAAAAAAAAAgACAAEAGgABABsAGwACAAEAAAAKACoAOAADREZMVAAUY3lybAAUbGF0bgAUAAQAAAAA//8AAQAAAAFrZXJuAAgAAAABAAAAAQAEAAIACAABAAgAAgIyAAQAAAJCAoIAFQANAAAAAAAA//EAAAAA/9X/1f/u//H/3//kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////zAAD/9v/9//v//QAAAAv/+wAAAAAAAP/xAAD/+//4/7//sv/E//YAFP/xAAAAAAAAAAD/+wAAAAAAAAAAAAAAAP/n//gAAAAAAAAAAP/7AAAAAP/u//H/8//4//j/9gAAAAAAI//V/78AAP/pAAUAEgAFAAD/0///ACoAAAAA/9r/8f/k//H/iv9+/5kAAAAo/+wAAAAAAAD/+//zAAD//v/4/+z/8//+AAX/9gAAAAAAAP/p//EAAP/x//H/9v/u//j//f/xAAAAAAAAAAAAAAAAAAD/8f/z//YAAAAA//sAAAAAAAD/1f+yAAD/6QANAA0AD//9/8YAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAD/7AAAAAAAAAAA/+7/xAAA//MABQAPAAAAAP/G//EACgAAAAD/8f/2AAD/+AAA////9gAAABQAAAAAAAAAAAAA//sAAAAA//P/9v/2AAD/+//2AAAAAAAA/+T/5//2/+n/6f/d/+wAAwAe//YAGQAAAAD/8//JAAD/7AAAAAgAB//2/8v/8wAFAAAAAP/7/7cAAAAA//3/7gAA/+z/v//iAAkAAAAA/+T/8f/4//b//QAA//EAAAAUAAAAEgAAAAAAAAAAAAAAAP/2//b/9gAAAB4AAAAAAAIAAgABABsAAAAdAB0AGwABAAEAHQADAA8ACQAAAAIAEQAKAAEAAQAMABAABwABAAEAAAASAAAACAAFAAsABAANAA0AEwAGAA4ADAAAABQAAQABAB0AAwABAAIAAQABAAEAAgABAAEACgABAAEAAQABAAIAAQACAAEABQAHAAQACAAIAAsABgAJAAEAAAAMAAAAAQAAAAoAPgBMAANERkxUABRjeXJsAB5sYXRuACIABAAAAAD//wAAAAAAAAAAAAFOTEQgAAoAAP//AAEAAAABbG9jbAAIAAAAAQAAAAEABAAEAAAAAQAIAAEAEgABAAgAAQAEABsAAgAKAAEAAQAJAAEAAQAIAAIAAAAUAAIAAAAkAAJ3Z2h0AQAAAGl0YWwBAQABAAQAEAABAAAAAAEHArwAAAADAAEAAgEhAAAAAAABAAA=") format("truetype");
+ font-style:normal;
+ font-weight:700;
+ font-display:swap;
+}
+body.court-tablet.winner-mode #mode{
+ font-family:"Party Winner Rounded","Arial Rounded MT Bold",Nunito,"Trebuchet MS",sans-serif;
+ font-weight:700;
+ -webkit-text-stroke:clamp(.65px,.095vw,1.8px) currentColor;
+ letter-spacing:.025em;
+}
+</style><!-- Embedded Nunito font license:
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--><body class="court-tablet"><main><header><div class="brand-header"><div id="organizers" class="organizers"></div><h1>Christmas Squash Party 2026</h1></div><span id="court"></span></header><div id="mode">Connecting…</div><div id="players"></div><footer><span id="status"></span> · Powered by Rankedin</footer></main><script src="rankedin.js?v=020"></script><script src="scoring.js?v=020"></script><script src="christmas.js?v=021"></script><script>/* Fit oversized names and scores to the actual tablet screen, without clipping. */
 (function(){
   const content=document.getElementById('players');
   let scheduled=false;
