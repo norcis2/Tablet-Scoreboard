@@ -3,7 +3,14 @@
   "tournamentName": "Christmas Squash Party 2026",
   "apiBaseUrl": "https://live.rankedin.com/api/v1",
   "drawApiBaseUrl": "https://api.rankedin.com/v1/tournament",
-  "courts": {},
+  "courts": {
+    "1": 200496,
+    "2": 200497,
+    "3": 200498,
+    "4": 200499,
+    "5": 200500,
+    "6": 200501
+  },
   "bestOf": 3,
   "santaPoint": true,
   "santaPointValue": 1,
