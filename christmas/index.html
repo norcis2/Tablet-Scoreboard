@@ -24,6 +24,41 @@ body.court-tablet.winner-mode #mode{
  -webkit-text-stroke:clamp(.65px,.095vw,1.8px) currentColor;
  letter-spacing:.025em;
 }
+/* v0.24: team identity and two lightweight celebration bursts. */
+body.court-tablet .team-color{
+ color:var(--team-ink,#f4d28b);
+ -webkit-text-stroke:clamp(.65px,.095vw,1.5px) #f7d47b;
+ paint-order:stroke fill;
+}
+body.court-tablet.winner-mode .winner-team{
+ font-size:clamp(26px,7vh,84px);
+ font-weight:900;
+ line-height:1.04;
+}
+body.court-tablet.winner-mode .winner-team .team-color{
+ -webkit-text-stroke:clamp(1.2px,.18vw,2.7px) #f7d47b;
+}
+.winner-fireworks{
+ position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:11;
+}
+.winner-burst{
+ position:absolute;top:clamp(35px,10vh,100px);
+ --radius:clamp(25px,min(5.5vw,10vh),80px);
+}
+.winner-burst.left{left:clamp(42px,8vw,132px);--delay:.2s}
+.winner-burst.right{right:clamp(42px,8vw,132px);--delay:.85s}
+.winner-burst i{
+ position:absolute;left:0;top:0;width:clamp(3px,.45vw,6px);height:clamp(3px,.45vw,6px);
+ border-radius:50%;background:var(--spark);box-shadow:0 0 7px var(--spark);opacity:0;
+ animation:party-burst 1.7s ease-out var(--delay) both;
+}
+@keyframes party-burst{
+ 0%{opacity:0;transform:translate(0,0) scale(.5)}
+ 10%{opacity:.95}
+ 55%{opacity:.85}
+ 100%{opacity:0;transform:translate(calc(var(--dx)*var(--radius)),calc(var(--dy)*var(--radius) + 10px)) scale(.4)}
+}
+@media(prefers-reduced-motion:reduce){.winner-fireworks{display:none}}
 </style><!-- Embedded Nunito font license:
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
@@ -119,7 +154,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
---><body class="court-tablet"><main><header><div class="brand-header"><div id="organizers" class="organizers"></div><h1>Christmas Squash Party 2026</h1></div><span id="court"></span></header><div id="mode">Connecting…</div><div id="players"></div><footer><span id="status"></span> · Powered by Rankedin</footer></main><script src="rankedin.js?v=020"></script><script src="scoring.js?v=020"></script><script src="christmas.js?v=021"></script><script>/* Fit oversized names and scores to the actual tablet screen, without clipping. */
+--><body class="court-tablet"><main><header><div class="brand-header"><div id="organizers" class="organizers"></div><h1>Christmas Squash Party 2026</h1></div><span id="court"></span></header><div id="mode">Connecting…</div><div id="players"></div><footer><span id="status"></span> · Powered by Rankedin</footer></main><script src="rankedin.js?v=024"></script><script src="scoring.js?v=020"></script><script src="christmas.js?v=024"></script><script>/* Fit oversized names and scores to the actual tablet screen, without clipping. */
 (function(){
   const content=document.getElementById('players');
   let scheduled=false;

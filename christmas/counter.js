@@ -38,7 +38,7 @@ function runCollector(cfg,onUpdate){
 }
 function monitor(cfg,onUpdate){function update(){onUpdate(readState())}window.addEventListener('storage',e=>{if(e.key===KEY)update()});setInterval(update,5000);update()}
 function demoState(tick,teams){
- const st=emptyState();const scores=[36+tick*3,52+tick*2,30+tick*4,25+tick*3];let id=0;for(let i=0;i<teams.length;i++){let left=scores[i];while(left>0){const n=Math.min(11,left),rid=String(++id);st.matches[rid]={a:teams[i].players[0],b:teams[i].players[1],complete:false,games:{0:{a:n,b:0}}};left-=n}}
+ const st=emptyState();const scores=[42+tick*3,54+tick*2,34+tick*4,26+tick*3,45+tick*2,18+tick*4];let id=0;for(let i=0;i<teams.length;i++){let left=scores[i];while(left>0){const n=Math.min(11,left),rid=String(++id);st.matches[rid]={a:teams[i].players[0],b:teams[i].players[1],complete:false,games:{0:{a:n,b:0}}};left-=n}}
  st.drawIds=Object.keys(st.matches);st.drawOk=true;st.drawAt=st.courtAt=Date.now();return st
 }
 function statusText(st,v,demoMode=false){if(demoMode)return 'DEMONSTRĀCIJA · dati nav īsti';const problems=[];if(!st.courts.length||!v.freshCourt)problems.push('Nav aktuālu laukumu datu');else if(v.ok<st.courts.length)problems.push('Laukumu savienojuma kļūda');if(!st.drawOk||!v.freshDraw)problems.push('Draws nav pieejams');if(v.roster.length)problems.push('Jāpārbauda komandas');if(v.review)problems.push(v.review+' jāpārbauda');if(v.unmatched.length||v.missingDraw.length)problems.push('Ir spēlētāji bez komandas');if(v.extraMatches.length)problems.push('Spēles ārpus Draws');if(st.drawPending||st.drawUnsupported)problems.push('Jāpārbauda Draws struktūra');return problems.join(' · ')||'Rankedin · '+v.ok+'/'+st.courts.length+' laukumi · '+new Date(st.courtAt).toLocaleTimeString('lv-LV')}

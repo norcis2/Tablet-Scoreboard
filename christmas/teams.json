@@ -1,1 +1,184 @@
-{"teams": []}
+{
+  "teams": [
+    {
+      "name": "Rudolph",
+      "color": "#F05252",
+      "players": [
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        }
+      ]
+    },
+    {
+      "name": "Dasher",
+      "color": "#FFDB45",
+      "players": [
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        }
+      ]
+    },
+    {
+      "name": "Comet",
+      "color": "#40D578",
+      "players": [
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        }
+      ]
+    },
+    {
+      "name": "Blitzen",
+      "color": "#4D9DFF",
+      "players": [
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        }
+      ]
+    },
+    {
+      "name": "Vixen",
+      "color": "#BE79EF",
+      "players": [
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        }
+      ]
+    },
+    {
+      "name": "Cupid",
+      "color": "#35D7CC",
+      "players": [
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        },
+        {
+          "id": null,
+          "name": ""
+        }
+      ]
+    }
+  ]
+}
