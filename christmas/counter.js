@@ -2,7 +2,7 @@
    Browser Web Locks serialize changes even when diagnostics also collects. */
 'use strict';
 const KEY='christmas-party-76621-ledger-v020';
-const emptyState=()=>({matches:{},drawIds:[],drawPlayers:[],drawPending:0,drawUnsupported:0,drawOk:false,drawAt:0,courtAt:0,courts:[],error:'',drawError:''});
+const emptyState=()=>({matches:{},drawIds:[],drawPlayers:[],drawPending:0,drawUnsupported:0,drawStages:[],drawOk:false,drawAt:0,courtAt:0,courts:[],error:'',drawError:''});
 function readState(){const raw=localStorage.getItem(KEY);if(!raw)return emptyState();const data=JSON.parse(raw);if(!data.matches||typeof data.matches!=='object'||Array.isArray(data.matches))throw Error('Invalid saved ledger');return {...emptyState(),...data}}
 function mutate(fn){const run=()=>{const state=readState();fn(state);localStorage.setItem(KEY,JSON.stringify(state));return state};return navigator.locks?navigator.locks.request(KEY,run):Promise.resolve(run())}
 async function liveTick(cfg){
@@ -14,14 +14,20 @@ async function fetchDraws(cfg){
  const base=cfg.drawApiBaseUrl.replace(/\/$/,'');
  const classes=await get(base+'/GetClassesAndDrawNamesAsync/?tournamentId='+encodeURIComponent(cfg.tournamentId),9000);
  if(!Array.isArray(classes))throw Error('Draws classes unavailable');
- const jobs=classes.flatMap(c=>(c.TournamentDraws||[]).filter(d=>Number(d.Stage)===0).map(d=>({cid:c.Id,stage:d.Stage,strength:d.Strength})));
- if(!jobs.length)throw Error('Draws vēl nav publicēti');
+ const grouped=new Map();for(const c of classes)for(const d of c.TournamentDraws||[]){
+  const stage=Number(d.Stage),strength=Number(d.Strength);if(!Number.isInteger(stage)||!Number.isInteger(strength)||stage<0||strength<0||!/^\d+$/.test(String(c.Id)))throw Error('Draws: nederīgs posms');
+  const j={cid:c.Id,stage,strength,name:d.Name||c.Name||'Draws'};grouped.set(`${c.Id}:${stage}:${strength}`,j);
+ }
+ const jobs=[...grouped.values()];if(!jobs.length)throw Error('Draws vēl nav publicēti');
+ // Fetch ALL stages and strengths, including qualification and consolation brackets.
  const res=await Promise.all(jobs.map(async j=>Scoring.drawMatches(await get(base+'/GetDrawsForStageAndStrengthAsync?'+new URLSearchParams({tournamentClassId:j.cid,drawStrength:j.strength,drawStage:j.stage,isReadonly:'true',language:'en'}),12000))));
- const unique=new Map(),players=new Map();let pending=0,unsupported=0;for(const d of res){d.matches.forEach(m=>{if(!unique.has(m.id)||m.final)unique.set(m.id,m)});d.players.forEach(p=>players.set(p.id||p.name,p));pending+=d.pending;unsupported+=d.unsupported}
- if(classes.length!==1||jobs.length!==1||res.some(d=>d.pools!==1))unsupported++;
- return {matches:[...unique.values()],players:[...players.values()],pending,unsupported};
+ const unique=new Map(),players=new Map();let unsupported=0;
+ const stages=res.map((d,i)=>({name:jobs[i].name,stage:jobs[i].stage,strength:jobs[i].strength,matches:d.matches.length,pending:d.pending,pools:d.pools,eliminations:d.eliminations}));
+ for(const d of res){for(const m of d.matches){const old=unique.get(m.id);if(!old||Number(m.ready)*2+Number(m.final)>Number(old.ready)*2+Number(old.final))unique.set(m.id,m)}d.players.forEach(p=>players.set(p.id,p));unsupported+=d.unsupported}
+ const matches=[...unique.values()];
+ return {matches,players:[...players.values()],pending:matches.filter(m=>!m.ready).length,unsupported,stages};
 }
-function mergeDraw(draw){return mutate(st=>{st.drawIds=draw.matches.map(m=>m.id);st.drawPlayers=draw.players;st.drawPending=draw.pending;st.drawUnsupported=draw.unsupported;st.drawOk=true;st.drawAt=Date.now();st.drawError='';for(const m of draw.matches)if(m.final)Scoring.ingest(st.matches,m,'draw-final')})}
+function mergeDraw(draw){return mutate(st=>{st.drawIds=draw.matches.map(m=>m.id);st.drawPlayers=draw.players;st.drawPending=draw.pending;st.drawUnsupported=draw.unsupported;st.drawStages=draw.stages||[];st.drawOk=true;st.drawAt=Date.now();st.drawError='';for(const m of draw.matches)if(m.ready&&m.final)Scoring.ingest(st.matches,m,'draw-final')})}
 async function drawTick(cfg){try{return await mergeDraw(await fetchDraws(cfg))}catch(e){await mutate(st=>{st.drawOk=false;st.drawError=e.message});return null}}
 function metrics(st,teams,cfg){
  const counted=st.drawIds.length?Object.fromEntries(Object.entries(st.matches).filter(([id])=>st.drawIds.includes(id))):st.matches;const t=Scoring.totals(counted,teams),roster=Scoring.rosterErrors(teams);const missingDraw=st.drawPlayers.filter(p=>Scoring.teamIndex(p,teams)<0);
@@ -41,4 +47,4 @@ function demoState(tick,teams){
  const st=emptyState();const scores=[42+tick*3,54+tick*2,34+tick*4,26+tick*3,45+tick*2,18+tick*4];let id=0;for(let i=0;i<teams.length;i++){let left=scores[i];while(left>0){const n=Math.min(11,left),rid=String(++id);st.matches[rid]={a:teams[i].players[0],b:teams[i].players[1],complete:false,games:{0:{a:n,b:0}}};left-=n}}
  st.drawIds=Object.keys(st.matches);st.drawOk=true;st.drawAt=st.courtAt=Date.now();return st
 }
-function statusText(st,v,demoMode=false){if(demoMode)return 'DEMONSTRĀCIJA · dati nav īsti';const problems=[];if(!st.courts.length||!v.freshCourt)problems.push('Nav aktuālu laukumu datu');else if(v.ok<st.courts.length)problems.push('Laukumu savienojuma kļūda');if(!st.drawOk||!v.freshDraw)problems.push('Draws nav pieejams');if(v.roster.length)problems.push('Jāpārbauda komandas');if(v.review)problems.push(v.review+' jāpārbauda');if(v.unmatched.length||v.missingDraw.length)problems.push('Ir spēlētāji bez komandas');if(v.extraMatches.length)problems.push('Spēles ārpus Draws');if(st.drawPending||st.drawUnsupported)problems.push('Jāpārbauda Draws struktūra');return problems.join(' · ')||'Rankedin · '+v.ok+'/'+st.courts.length+' laukumi · '+new Date(st.courtAt).toLocaleTimeString('lv-LV')}
+function statusText(st,v,demoMode=false){if(demoMode)return 'DEMONSTRĀCIJA · dati nav īsti';const problems=[];if(!st.courts.length||!v.freshCourt)problems.push('Nav aktuālu laukumu datu');else if(v.ok<st.courts.length)problems.push('Laukumu savienojuma kļūda');if(!st.drawOk||!v.freshDraw)problems.push('Draws nav pieejams');if(v.roster.length)problems.push('Jāpārbauda komandas');if(v.review)problems.push(v.review+' jāpārbauda');if(v.unmatched.length||v.missingDraw.length)problems.push('Ir spēlētāji bez komandas');if(v.extraMatches.length)problems.push('Spēles ārpus Draws');if(st.drawUnsupported)problems.push('Jāpārbauda Draws struktūra');return problems.join(' · ')||'Rankedin · '+v.ok+'/'+st.courts.length+' laukumi · '+new Date(st.courtAt).toLocaleTimeString('lv-LV')}

@@ -51,21 +51,63 @@ function ingest(db,m,source='live'){
  }
  db[id]=rec;
 }
+// Draws are a schedule, not a score ledger. A positive MatchId is retained even
+// when its players are still qualification slots (ID 0, Q1...Q8, Pending).
+const positiveId=x=>/^\d+$/.test(String(x))&&Number(x)>0;
+function knownDrawPlayer(raw){const p=participant(raw);return positiveId(p.id)?p:null}
+function preferDrawMatch(previous,next){return !previous||Number(next.ready)*2+Number(next.final)>Number(previous.ready)*2+Number(previous.final)?next:previous}
 function drawMatches(data){
  if(!Array.isArray(data))throw Error('Draws: nezināms datu formāts');
- const matches=[],players=new Map();let pools=0,pending=0,unsupported=0;
- for(const d of data){const pool=d.RoundRobin?.Pool;if(!Array.isArray(pool)){if(d.Elimination)unsupported++;continue}pools++;const headers=pool[0]||[];
-  for(const row of pool.slice(1)){const a=participant(row[0]?.ParticipantCell?.Players);if(!a.id&&!a.name)continue;players.set(a.id||txt(a.name),a);
-   for(let i=1;i<row.length;i++){const c=row[i]?.MatchCell,b=participant(headers[i]?.ParticipantCell?.Players);if(!c)continue;if(!b.id&&!b.name){pending++;continue}if(!/^\d+$/.test(String(c.MatchId))||Number(c.MatchId)<=0){pending++;continue}
-    const r=c.MatchResults||{},s=r.Score||{},winner=r.IsFirstParticipantWinner??s.IsFirstParticipantWinner;
-    const cancelled=!!r.HasCancellation,final=!!(r.IsPlayed&&r.HasScore&&!c.AwaitingResultConfirmation&&typeof winner==='boolean')||!!(cancelled&&r.IsPlayed&&!c.AwaitingResultConfirmation);
-    matches.push({id:String(c.MatchId),a,b,aw:Number(s.FirstParticipantScore)||0,bw:Number(s.SecondParticipantScore)||0,winner,final,cancelled,games:(s.DetailedScoring||[]).map(g=>[g.FirstParticipantScore,g.SecondParticipantScore])});
-   }
+ const unique=new Map(),players=new Map();let pools=0,eliminations=0,unsupported=0;
+ const addPlayer=p=>{if(p)players.set(p.id,p)};
+ function put(id,a,b,r,awaiting,elimination=null){
+  addPlayer(a);addPlayer(b);
+  if(!positiveId(id)){unsupported++;return}
+  const ready=!!(a&&b&&a.id!==b.id),cancelled=!!r?.HasCancellation,score=r?.Score||{};
+  let aw=Number(score.FirstParticipantScore)||0,bw=Number(score.SecondParticipantScore)||0;
+  let games=(Array.isArray(score.DetailedScoring)?score.DetailedScoring:[]).map(g=>[g.FirstParticipantScore,g.SecondParticipantScore]);
+  const displayWinner=r?.IsFirstParticipantWinner??score.IsFirstParticipantWinner;
+  let winner=typeof displayWinner==='boolean'?displayWinner:null;
+  let validResult=typeof winner==='boolean';
+  if(elimination&&r?.IsPlayed&&!awaiting&&!cancelled&&r.HasScore){
+   // Elimination MatchViewModel may display the winner first, irrespective of
+   // Challenger/Challenged order. WinnerParticipantId refers to EventParticipantId.
+   const w=String(elimination.WinnerParticipantId??''),ca=String(elimination.ChallengerParticipant?.EventParticipantId??''),cb=String(elimination.ChallengedParticipant?.EventParticipantId??'');
+   const winnerA=positiveId(w)&&w===ca&&w!==cb?true:positiveId(w)&&w===cb&&w!==ca?false:null;
+   if(winnerA===null||typeof displayWinner!=='boolean'||aw===bw||(aw>bw)!==displayWinner){validResult=false;winner=null;unsupported++}
+   else{if(winnerA!==displayWinner){[aw,bw]=[bw,aw];games=games.map(([x,y])=>[y,x])}winner=winnerA;validResult=true}
   }
+  const final=!!(ready&&r?.IsPlayed&&!awaiting&&(cancelled||r.HasScore&&validResult));
+  if(r?.IsPlayed&&!awaiting&&!ready)unsupported++;
+  if(a&&b&&a.id===b.id)unsupported++;
+  const m={id:String(id),a,b,ready,aw,bw,winner,final,cancelled,games};
+  unique.set(m.id,preferDrawMatch(unique.get(m.id),m));
  }
- if(!pools)throw Error('Draws: apļa turnīra tabula nav atrasta');
- const unique=new Map();for(const m of matches){const old=unique.get(m.id);if(!old||m.final&&!old.final)unique.set(m.id,m)}
- return {matches:[...unique.values()],players:[...players.values()],pending,unsupported,pools};
+ for(const d of data){
+  const pool=d.RoundRobin?.Pool,elim=d.Elimination;
+  if(Array.isArray(pool)&&pool.length){
+   pools++;const headers=pool[0]||[];
+   for(const c of headers)addPlayer(knownDrawPlayer(c?.ParticipantCell?.Players));
+   for(const row of pool.slice(1)){
+    if(!Array.isArray(row)){unsupported++;continue}
+    const a=knownDrawPlayer(row[0]?.ParticipantCell?.Players);addPlayer(a);
+    for(let i=1;i<row.length;i++){const c=row[i]?.MatchCell;if(!c)continue;const b=knownDrawPlayer(headers[i]?.ParticipantCell?.Players);put(c.MatchId,a,b,c.MatchResults,!!c.AwaitingResultConfirmation)}
+   }
+  }else if(Array.isArray(elim?.DrawData)){
+   eliminations++;
+   // DrawData is a sparse two-dimensional display matrix; only real match cells have MatchId.
+   for(const row of elim.DrawData){if(!Array.isArray(row)){unsupported++;continue}
+    for(const m of row){if(!m)continue;
+     const a=knownDrawPlayer(m.ChallengerParticipant?.FirstPlayer),b=knownDrawPlayer(m.ChallengedParticipant?.FirstPlayer);addPlayer(a);addPlayer(b);
+     if(!positiveId(m.MatchId)){if(m.MatchViewModel||m.ChallengeId||a||b)unsupported++;continue}
+     put(m.MatchId,a,b,m.MatchViewModel,!!(m.AwaitingResultConfirmation||m.Popover?.ConfirmResult),m);
+    }
+   }
+  }else unsupported++;
+ }
+ if(!pools&&!eliminations)throw Error('Draws: neatpazīta izspēles struktūra');
+ const matches=[...unique.values()];
+ return {matches,players:[...players.values()],pending:matches.filter(m=>!m.ready).length,unsupported,pools,eliminations};
 }
 function totals(db,teams){
  const rows=teams.map(t=>({...t,points:0,santa:0})),individuals=new Map();let review=0;const unmatched=new Map();
