@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Party · Настройка и журнал</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111e30;color:#eef6ff;font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:20px}h1,h2{color:#ffdc91;margin:.6em 0}section{border:1px solid #52657b;border-radius:12px;padding:14px;margin:12px 0;background:#192a3f}button,input,textarea,select{font:inherit;background:#f4f7fa;color:#17283f;border:0;border-radius:6px;padding:7px;max-width:100%}button{background:#ffdc91;cursor:pointer;margin:3px}input[type=number]{width:90px}label{display:inline-block;margin:5px}textarea{width:100%;min-height:110px;font:14px monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:650px;overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px;border-bottom:1px solid #53667c}a{color:#ffdc91}.warn{color:#ffce90}.good{color:#8bf6ab}.muted{color:#b4c7da}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}#status{white-space:pre-wrap}details{margin-top:8px}summary{cursor:pointer}
+</style></head><body><main>
+<h1>Christmas Squash Party 2026</h1><p>v0.31 · Matches Section · проверка API · журнал начислений. Данные не отправляются обратно в Rankedin.</p>
+<section><h2>1. Проверка</h2><button id="refresh">Проверить Rankedin и корты</button><button id="export">Скачать журнал JSON</button><button id="csv">Скачать зачёт CSV</button><button id="oldExport">Скачать старый журнал v0.20</button><label>Восстановить журнал <input id="import" type="file" accept=".json,application/json"></label><p id="status">Загрузка…</p><p id="summary"></p><div id="issues"></div></section>
+<section><h2>2. Составы команд</h2><p>Игроки из Rankedin Draws и Matches Section. Скопируйте числовые ID в teams.json. Полные имена допустимы только как запасной вариант.</p><button id="copyPlayers">Скачать список игроков JSON</button><div id="playersList"></div></section>
+<section><h2>3. Ручная проверка гейма</h2><p>Изменения применяются к общему журналу этого браузера. Сначала сделайте экспорт. Для Santa Point вводите только 1:0 или 0:1. Порядок A/B — как в журнале Matches Section. Ручная правка имеет приоритет до её снятия; технические победы проверяйте в Rankedin.</p><label>Match ID <select id="mid"></select></label><div id="matchInfo" class="muted"></div><label>Гейм <select id="game"><option value="0">G1</option><option value="1">G2</option><option value="2">Santa Point</option></select></label><label>Очки A <input id="a" type="number" min="0" max="11"></label><label>Очки B <input id="b" type="number" min="0" max="11"></label><button id="save">Записать проверенный результат</button><button id="clearManual">Снять ручную фиксацию</button><p id="manualStatus"></p></section>
+<section><h2>4. Полный журнал</h2><p>Здесь видны все записанные матчи, включая неучтённые и спорные. Экспорт сохраняет весь журнал и сведения о сверке.</p><details open><summary>JSON</summary><pre id="log"></pre></details></section>
+<p><a href="race.html">Гонка</a> · <a href="standings.html">Таблица</a> · <a href="setup.html">Настройка файлов</a> · <a href="index.html?demo=santa">Демо Santa Point</a></p>
+</main><script src="rankedin.js?v=024"></script><script src="team-scoring.js?v=031"></script><script src="counter-v031.js?v=031"></script><script>
+let cfg,teams;
+function download(name,data,type='application/json'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function show(st=readState()){
+ const v=metrics(st,teams,cfg);
+ $('status').textContent=statusText(st,v)+'\nMatches Section: '+(st.sectionOk?'OK · '+st.sectionIds.length+' матчей':st.sectionError||'ещё не загружено')+'\n'+st.courts.map(c=>'Court '+c.slot+' (ID '+c.id+'): '+(c.ok?'OK · '+c.eventState:c.error)).join('\n')+'\nDraws: '+(st.drawOk?'OK':st.drawError||'ещё не загружено')+(st.drawOk?'\n'+st.drawStages.map(d=>d.name+': '+d.matches+' матчей · ожидают участников: '+d.pending).join('\n'):'');
+ $('summary').textContent='Матчей в Draws: '+st.drawIds.length+' · Matches Section: '+st.sectionIds.length+' · завершено: '+v.done+'/'+v.total+' · записано: '+Object.keys(st.matches).length+' · технических побед: '+Object.values(st.matches).filter(m=>m.technical).length+' · Santa Point: '+v.rows.reduce((a,r)=>a+r.santa,0)+' · всего очков: '+v.rows.reduce((a,r)=>a+r.points,0)+' · '+v.rows.map(r=>r.name+' '+r.points).join(' / ');
+ const items=[...(st.sectionUnsupported?['Неизвестные / отсутствующие матчи Matches Section: '+st.sectionUnsupported]:[]),...(st.drawUnsupported?['Неизвестные ячейки Draws: '+st.drawUnsupported]:[]),...v.roster,...v.missingDraw.map(p=>'Нет команды (Draws): '+p.name+' · ID '+p.id),...v.unmatched.map(p=>'Не учтён: '+p.name+' · ID '+p.id),...v.extraMatches.map(id=>'Матч вне Matches Section: '+id),...st.courtUnresolved.map(m=>'Корт '+m.court+': не удалось однозначно связать '+m.a+' / '+m.b+' · ID '+m.id)];
+ if(st.drawIds.length&&st.sectionIds.length&&st.drawIds.length!==st.sectionIds.length)items.push('Количество матчей Draws и Matches Section различается (в том числе незаполненные будущие пары)');
+ for(const [id,m] of Object.entries(st.matches)){
+  if(m.missing)items.push(id+': неполный официальный результат / не определён победитель');
+  if(m.identityConflict)items.push(id+': конфликт участников');
+  if(m.complete&&m.source!=='section-final')items.push(id+': ожидается окончательный результат Matches Section');
+  for(const [i,g] of Object.entries(m.games||{}))if(g.manual)items.push(id+' · '+(Number(i)+1)+' гейм: ручная правка '+g.a+':'+g.b);
+ }
+ $('issues').innerHTML=items.map(x=>'<div class="warn">'+esc(x)+'</div>').join('')||'<span class="good">Нет известных расхождений</span>';
+ const players=new Map(st.drawPlayers.map(p=>[p.id,p]));
+ for(const m of Object.values(st.section)){players.set(m.a.id,m.a);players.set(m.b.id,m.b)}
+ $('playersList').innerHTML='<table><thead><tr><th>ID</th><th>Игрок</th><th>Команда</th></tr></thead><tbody>'+[...players.values()].map(p=>{const i=Scoring.teamIndex(p,teams);return '<tr><td>'+esc(p.id)+'</td><td>'+esc(p.name)+'</td><td>'+esc(i>=0?teams[i].name:'—')+'</td></tr>'}).join('')+'</tbody></table>';
+ const old=$('mid').value;$('mid').innerHTML=Object.entries(st.matches).map(([id,m])=>'<option value="'+esc(id)+'">'+esc(id+' · '+m.a.name+' / '+m.b.name)+'</option>').join('');if(old&&st.matches[old])$('mid').value=old;
+ updateMatchInfo(st);$('log').textContent=JSON.stringify(st.matches,null,2);
+}
+function updateMatchInfo(st=readState()){const m=st.matches[$('mid').value];$('matchInfo').textContent=m?'A: '+m.a.name+' | B: '+m.b.name+' | '+m.source+' | Rankedin: '+JSON.stringify(m.rawGames)+' | командные очки: '+JSON.stringify(m.games):'Нет записанного матча'}
+$('mid').onchange=()=>updateMatchInfo();
+$('refresh').onclick=async()=>{try{$('refresh').disabled=true;$('status').textContent='Запрос…';await sectionTick(cfg);await Promise.allSettled([liveTick(cfg),drawTick(cfg)]);show()}catch(e){$('status').textContent=e.message}finally{$('refresh').disabled=false}};
+$('export').onclick=()=>download('Christmas-Party-'+cfg.tournamentId+'-ledger-v031.json',JSON.stringify({tournamentId:Number(cfg.tournamentId),version:31,state:readState()},null,2));
+$('oldExport').onclick=()=>{const raw=localStorage.getItem('christmas-party-'+cfg.tournamentId+'-ledger-v020');if(!raw){$('status').textContent='Старый журнал в этом браузере отсутствует';return}download('Christmas-Party-'+cfg.tournamentId+'-ledger-v020-backup.json',JSON.stringify({tournamentId:Number(cfg.tournamentId),version:20,state:JSON.parse(raw)},null,2))};
+$('copyPlayers').onclick=()=>{const st=readState(),p=new Map(st.drawPlayers.map(v=>[v.id,v]));for(const m of Object.values(st.section)){p.set(m.a.id,m.a);p.set(m.b.id,m.b)}download('Christmas-Party-players.json',JSON.stringify([...p.values()],null,2))};
+$('csv').onclick=()=>{const v=metrics(readState(),teams,cfg),csv=['Komanda;Punkti;Santa Point',...v.rows.sort((a,b)=>b.points-a.points).map(r=>'"'+r.name.replace(/"/g,'""')+'";'+r.points+';'+r.santa)].join('\r\n');download('Christmas-Party-standings-v031.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('save').onclick=async()=>{try{
+ const id=$('mid').value,i=Number($('game').value),a=Number($('a').value),b=Number($('b').value);
+ if(!$('a').value||!$('b').value||!Number.isInteger(a)||!Number.isInteger(b)||(i===2?!(a+b===1&&a>=0&&b>=0):!(Math.max(a,b)===11&&Math.min(a,b)>=0&&Math.min(a,b)<=10)))throw Error('Неверные очки: обычный гейм 11:0–10 или наоборот; Santa Point 1:0 / 0:1');
+ await mutate(st=>{const m=st.matches[id];if(!m||m.technical||!m.complete||!m.games[i])throw Error('Выберите существующий гейм завершённого обычного матча');m.games[i]={a,b,manual:true,locked:true,...(i===2?{santa:true}:{})}});
+ $('manualStatus').textContent='Записано';show()
+ }catch(e){$('manualStatus').textContent=e.message}};
+$('clearManual').onclick=async()=>{try{
+ const id=$('mid').value,i=Number($('game').value);
+ if(!confirm('Снять ручную правку и восстановить значение Rankedin?'))return;
+ await mutate(st=>{const m=st.matches[id],official=st.section[id];if(m?.games[i]?.manual){if(!official?.final)throw Error('Нет окончательного результата Matches Section');delete m.games[i];Scoring.ingest(st.matches,official,'section-final',technicalPoints(cfg))}});show()
+ }catch(e){$('manualStatus').textContent=e.message}};
+$('import').onchange=async e=>{try{
+ const file=e.target.files[0];if(!file)return;const j=JSON.parse(await file.text());
+ if(Number(j.tournamentId)!==Number(cfg.tournamentId)||j.version!==31||!j.state?.matches||Array.isArray(j.state.matches)||!j.state.section||!Array.isArray(j.state.sectionIds))throw Error('Допустим только экспорт v0.31 этого турнира. Старый журнал сохранён отдельно; для пересчёта нажмите «Проверить Rankedin и корты».');
+ if(!confirm('Заменить журнал v0.31 архивом? Сначала сохраните резервную копию.'))return;
+ await mutate(st=>{Object.assign(st,emptyState(),j.state)});show()
+ }catch(e){$('status').textContent=e.message}e.target.value=''};
+(async()=>{try{cfg=await get('config.json');configureCounter(cfg);teams=(await get('teams.json')).teams;show();window.addEventListener('storage',e=>{if(e.key===KEY)show()});setInterval(()=>show(),10000)}catch(e){$('status').textContent=e.message}})();
+</script></body></html>
